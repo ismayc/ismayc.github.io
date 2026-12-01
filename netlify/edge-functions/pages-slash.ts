@@ -20,6 +20,7 @@ const repos = [
   "fiba-womens-world-cup-viewer",
   "fivethirtyeight",
   "football-euros-viewer",
+  "fouls-study",
   "genzplyr-infer",
   "german-states-quiz-app",
   "heliocentrism-study",

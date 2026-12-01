@@ -27,6 +27,7 @@ http://chester.netlify.app/*   https://chesterismay.com/:splat  301!
 /fiba-womens-world-cup-viewer/*  https://ismayc.github.io/fiba-womens-world-cup-viewer/:splat  200
 /fivethirtyeight/*  https://ismayc.github.io/fivethirtyeight/:splat  200
 /football-euros-viewer/*  https://ismayc.github.io/football-euros-viewer/:splat  200
+/fouls-study/*  https://ismayc.github.io/fouls-study/:splat  200
 /genzplyr-infer/*  https://ismayc.github.io/genzplyr-infer/:splat  200
 /german-states-quiz-app/*  https://ismayc.github.io/german-states-quiz-app/:splat  200
 /heliocentrism-study/*  https://ismayc.github.io/heliocentrism-study/:splat  200
