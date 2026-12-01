@@ -106,6 +106,7 @@ A family of unofficial, timezone-aware schedule and bracket viewers that run ent
 - [**Women's World Cup 2023**](https://ismayc.github.io/womens-world-cup-viewer/){target="_blank"} ⚽ — all 64 matches in your timezone, with group standings, tie-breakers, and the knockout bracket
 - [**NBA**](https://ismayc.github.io/nba-schedule/){target="_blank"} 🏀 — the full season, playoff bracket with play-in, conference standings, and league leaders
 - [**WNBA**](https://ismayc.github.io/wnba-schedule/){target="_blank"} 🏀 — the WNBA season with weekly calendar, playoff bracket, and league leaders
+- [**Unrivaled**](https://ismayc.github.io/unrivaled-schedule/){target="_blank"} 🏀 — the 3-on-3 women's league: every game in your timezone with where to watch, the standings, the playoff bracket, box scores, league leaders, and past seasons back to 2025
 - [**FIBA Women's World Cup 2026**](https://ismayc.github.io/fiba-womens-world-cup-viewer/){target="_blank"} 🏀 — all 36 games in Berlin in your timezone, with group standings and the final-phase bracket
 - [**FIBA Men's World Cup 2023**](https://ismayc.github.io/fiba-mens-world-cup-viewer/){target="_blank"} 🏀 — all 92 games across the Philippines, Japan, and Indonesia in your timezone, with group standings, the second round, and the knockout bracket
 - [**NFL**](https://ismayc.github.io/nfl-schedule/){target="_blank"} 🏈 — the 2026 week-by-week slate, standings with division seeding, and the playoff bracket
