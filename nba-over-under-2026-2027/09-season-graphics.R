@@ -406,9 +406,15 @@ chance_chart <- function(chances, measure = c("p_first", "p_top4")) {
       xaxis = list(title = "", gridcolor = "#e6eae2",
                    nticks = if (short) NULL else 6,
                    dtick = if (short) day_step else NULL,
+                   # Half a step in, so the first date label is not under
+                   # the y axis's 0% at the left edge (390px, December 2026)
+                   tick0 = if (short) min(chances$date) + ceiling(day_step / 86400000 / 2) else NULL,
                    tickformat = if (short) "%b %-d" else "%b",
                    range = c(min(chances$date), max(chances$date) + 1)),
-      shapes = list(list(type = "line", xref = "paper", x0 = 0, x1 = 1,
+      # The even-share line stops at the last date, so it never runs
+      # under the end labels to its right ("Phil 5%", December 2026)
+      shapes = list(list(type = "line", xref = "x",
+                         x0 = min(chances$date), x1 = max(chances$date),
                          y0 = ref, y1 = ref,
                          line = list(color = ou_col$ink_soft, dash = "dot", width = 1))),
       legend = list(orientation = "h", x = 0, y = -0.08, xanchor = "left",

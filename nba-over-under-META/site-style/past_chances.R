@@ -41,6 +41,8 @@ for (i in seq_len(nrow(past_seasons))) {
     # chance_chart leaves dtick unset on a long season; in JSON that comes out
     # as an empty list, which makes plotly label every date
     if (!length(fig$layout$xaxis$dtick)) fig$layout$xaxis$dtick <- NULL
+    # Same for tick0, set only on a short span (added December 2, 2026)
+    if (!length(fig$layout$xaxis$tick0)) fig$layout$xaxis$tick0 <- NULL
     fig
   })
   write_json(c(list(season = d$label, winner = winner, darko = !is.null(center)), figs),
