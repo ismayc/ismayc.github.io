@@ -1,0 +1,241 @@
+team,player,wage,choice,record,pace,vs_line
+Atlanta Hawks,Adonis,6,UNDER,13-7,OVER,11.95
+Atlanta Hawks,Andy,8,UNDER,13-7,OVER,11.95
+Atlanta Hawks,Chester,12,OVER,13-7,OVER,11.95
+Atlanta Hawks,Jake,6,OVER,13-7,OVER,11.95
+Atlanta Hawks,Mary,7,OVER,13-7,OVER,11.95
+Atlanta Hawks,Mike,7,UNDER,13-7,OVER,11.95
+Atlanta Hawks,Phil,15,OVER,13-7,OVER,11.95
+Atlanta Hawks,Ryan,7,UNDER,13-7,OVER,11.95
+Boston Celtics,Adonis,12,UNDER,13-8,UNDER,-0.9
+Boston Celtics,Andy,11,OVER,13-8,UNDER,-0.9
+Boston Celtics,Chester,14,UNDER,13-8,UNDER,-0.9
+Boston Celtics,Jake,12,OVER,13-8,UNDER,-0.9
+Boston Celtics,Mary,7,UNDER,13-8,UNDER,-0.9
+Boston Celtics,Mike,15,OVER,13-8,UNDER,-0.9
+Boston Celtics,Phil,14,OVER,13-8,UNDER,-0.9
+Boston Celtics,Ryan,11,OVER,13-8,UNDER,-0.9
+Brooklyn Nets,Adonis,8,UNDER,5-15,UNDER,-4.88
+Brooklyn Nets,Andy,7,OVER,5-15,UNDER,-4.88
+Brooklyn Nets,Chester,13,UNDER,5-15,UNDER,-4.88
+Brooklyn Nets,Jake,11,UNDER,5-15,UNDER,-4.88
+Brooklyn Nets,Mary,12,OVER,5-15,UNDER,-4.88
+Brooklyn Nets,Mike,10,UNDER,5-15,UNDER,-4.88
+Brooklyn Nets,Phil,10,UNDER,5-15,UNDER,-4.88
+Brooklyn Nets,Ryan,9,OVER,5-15,UNDER,-4.88
+Charlotte Hornets,Adonis,10,UNDER,5-14,UNDER,-20.63
+Charlotte Hornets,Andy,7,UNDER,5-14,UNDER,-20.63
+Charlotte Hornets,Chester,7,UNDER,5-14,UNDER,-20.63
+Charlotte Hornets,Jake,11,OVER,5-14,UNDER,-20.63
+Charlotte Hornets,Mary,13,OVER,5-14,UNDER,-20.63
+Charlotte Hornets,Mike,9,UNDER,5-14,UNDER,-20.63
+Charlotte Hornets,Phil,15,OVER,5-14,UNDER,-20.63
+Charlotte Hornets,Ryan,14,OVER,5-14,UNDER,-20.63
+Chicago Bulls,Adonis,10,UNDER,8-12,OVER,4.02
+Chicago Bulls,Andy,8,OVER,8-12,OVER,4.02
+Chicago Bulls,Chester,7,OVER,8-12,OVER,4.02
+Chicago Bulls,Jake,14,UNDER,8-12,OVER,4.02
+Chicago Bulls,Mary,14,OVER,8-12,OVER,4.02
+Chicago Bulls,Mike,10,UNDER,8-12,OVER,4.02
+Chicago Bulls,Phil,10,UNDER,8-12,OVER,4.02
+Chicago Bulls,Ryan,8,OVER,8-12,OVER,4.02
+Cleveland Cavaliers,Adonis,10,OVER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Andy,9,UNDER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Chester,10,OVER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Jake,12,OVER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Mary,11,OVER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Mike,14,OVER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Phil,12,OVER,9-12,UNDER,-16.29
+Cleveland Cavaliers,Ryan,10,OVER,9-12,UNDER,-16.29
+Dallas Mavericks,Adonis,12,UNDER,12-8,OVER,19.15
+Dallas Mavericks,Andy,6,UNDER,12-8,OVER,19.15
+Dallas Mavericks,Chester,11,OVER,12-8,OVER,19.15
+Dallas Mavericks,Jake,9,OVER,12-8,OVER,19.15
+Dallas Mavericks,Mary,6,UNDER,12-8,OVER,19.15
+Dallas Mavericks,Mike,7,OVER,12-8,OVER,19.15
+Dallas Mavericks,Phil,9,OVER,12-8,OVER,19.15
+Dallas Mavericks,Ryan,7,OVER,12-8,OVER,19.15
+Denver Nuggets,Adonis,11,UNDER,11-8,UNDER,-1.26
+Denver Nuggets,Andy,12,UNDER,11-8,UNDER,-1.26
+Denver Nuggets,Chester,12,OVER,11-8,UNDER,-1.26
+Denver Nuggets,Jake,13,OVER,11-8,UNDER,-1.26
+Denver Nuggets,Mary,11,OVER,11-8,UNDER,-1.26
+Denver Nuggets,Mike,6,OVER,11-8,UNDER,-1.26
+Denver Nuggets,Phil,8,UNDER,11-8,UNDER,-1.26
+Denver Nuggets,Ryan,10,OVER,11-8,UNDER,-1.26
+Detroit Pistons,Adonis,12,OVER,13-7,OVER,5.85
+Detroit Pistons,Andy,12,OVER,13-7,OVER,5.85
+Detroit Pistons,Chester,14,OVER,13-7,OVER,5.85
+Detroit Pistons,Jake,8,OVER,13-7,OVER,5.85
+Detroit Pistons,Mary,15,OVER,13-7,OVER,5.85
+Detroit Pistons,Mike,9,OVER,13-7,OVER,5.85
+Detroit Pistons,Phil,15,OVER,13-7,OVER,5.85
+Detroit Pistons,Ryan,13,OVER,13-7,OVER,5.85
+Golden State Warriors,Adonis,13,OVER,11-10,OVER,6.65
+Golden State Warriors,Andy,14,OVER,11-10,OVER,6.65
+Golden State Warriors,Chester,15,UNDER,11-10,OVER,6.65
+Golden State Warriors,Jake,7,OVER,11-10,OVER,6.65
+Golden State Warriors,Mary,8,OVER,11-10,OVER,6.65
+Golden State Warriors,Mike,12,UNDER,11-10,OVER,6.65
+Golden State Warriors,Phil,9,UNDER,11-10,OVER,6.65
+Golden State Warriors,Ryan,7,OVER,11-10,OVER,6.65
+Houston Rockets,Adonis,14,OVER,17-5,OVER,18.12
+Houston Rockets,Andy,10,UNDER,17-5,OVER,18.12
+Houston Rockets,Chester,9,OVER,17-5,OVER,18.12
+Houston Rockets,Jake,13,UNDER,17-5,OVER,18.12
+Houston Rockets,Mary,14,OVER,17-5,OVER,18.12
+Houston Rockets,Mike,15,OVER,17-5,OVER,18.12
+Houston Rockets,Phil,13,OVER,17-5,OVER,18.12
+Houston Rockets,Ryan,10,OVER,17-5,OVER,18.12
+Indiana Pacers,Adonis,6,UNDER,7-14,UNDER,-19.72
+Indiana Pacers,Andy,12,OVER,7-14,UNDER,-19.72
+Indiana Pacers,Chester,7,OVER,7-14,UNDER,-19.72
+Indiana Pacers,Jake,10,OVER,7-14,UNDER,-19.72
+Indiana Pacers,Mary,13,OVER,7-14,UNDER,-19.72
+Indiana Pacers,Mike,15,OVER,7-14,UNDER,-19.72
+Indiana Pacers,Phil,6,UNDER,7-14,UNDER,-19.72
+Indiana Pacers,Ryan,15,UNDER,7-14,UNDER,-19.72
+Los Angeles Clippers,Adonis,8,UNDER,5-15,UNDER,-9.76
+Los Angeles Clippers,Andy,10,UNDER,5-15,UNDER,-9.76
+Los Angeles Clippers,Chester,13,OVER,5-15,UNDER,-9.76
+Los Angeles Clippers,Jake,15,UNDER,5-15,UNDER,-9.76
+Los Angeles Clippers,Mary,11,OVER,5-15,UNDER,-9.76
+Los Angeles Clippers,Mike,12,UNDER,5-15,UNDER,-9.76
+Los Angeles Clippers,Phil,13,UNDER,5-15,UNDER,-9.76
+Los Angeles Clippers,Ryan,6,OVER,5-15,UNDER,-9.76
+Los Angeles Lakers,Adonis,15,UNDER,16-5,OVER,20.7
+Los Angeles Lakers,Andy,10,OVER,16-5,OVER,20.7
+Los Angeles Lakers,Chester,6,OVER,16-5,OVER,20.7
+Los Angeles Lakers,Jake,9,UNDER,16-5,OVER,20.7
+Los Angeles Lakers,Mary,6,UNDER,16-5,OVER,20.7
+Los Angeles Lakers,Mike,12,OVER,16-5,OVER,20.7
+Los Angeles Lakers,Phil,7,UNDER,16-5,OVER,20.7
+Los Angeles Lakers,Ryan,12,OVER,16-5,OVER,20.7
+Memphis Grizzlies,Adonis,13,UNDER,15-7,OVER,32.2
+Memphis Grizzlies,Andy,6,UNDER,15-7,OVER,32.2
+Memphis Grizzlies,Chester,8,OVER,15-7,OVER,32.2
+Memphis Grizzlies,Jake,11,UNDER,15-7,OVER,32.2
+Memphis Grizzlies,Mary,10,UNDER,15-7,OVER,32.2
+Memphis Grizzlies,Mike,11,OVER,15-7,OVER,32.2
+Memphis Grizzlies,Phil,11,OVER,15-7,OVER,32.2
+Memphis Grizzlies,Ryan,6,UNDER,15-7,OVER,32.2
+Miami Heat,Adonis,14,OVER,13-7,OVER,8.29
+Miami Heat,Andy,13,OVER,13-7,OVER,8.29
+Miami Heat,Chester,9,OVER,13-7,OVER,8.29
+Miami Heat,Jake,14,OVER,13-7,OVER,8.29
+Miami Heat,Mary,9,OVER,13-7,OVER,8.29
+Miami Heat,Mike,14,OVER,13-7,OVER,8.29
+Miami Heat,Phil,13,UNDER,13-7,OVER,8.29
+Miami Heat,Ryan,12,UNDER,13-7,OVER,8.29
+Milwaukee Bucks,Adonis,6,UNDER,4-18,UNDER,-12.92
+Milwaukee Bucks,Andy,15,OVER,4-18,UNDER,-12.92
+Milwaukee Bucks,Chester,12,UNDER,4-18,UNDER,-12.92
+Milwaukee Bucks,Jake,15,OVER,4-18,UNDER,-12.92
+Milwaukee Bucks,Mary,8,UNDER,4-18,UNDER,-12.92
+Milwaukee Bucks,Mike,13,UNDER,4-18,UNDER,-12.92
+Milwaukee Bucks,Phil,14,UNDER,4-18,UNDER,-12.92
+Milwaukee Bucks,Ryan,8,OVER,4-18,UNDER,-12.92
+Minnesota Timberwolves,Adonis,9,UNDER,16-6,OVER,13.58
+Minnesota Timberwolves,Andy,13,OVER,16-6,OVER,13.58
+Minnesota Timberwolves,Chester,6,OVER,16-6,OVER,13.58
+Minnesota Timberwolves,Jake,6,UNDER,16-6,OVER,13.58
+Minnesota Timberwolves,Mary,6,UNDER,16-6,OVER,13.58
+Minnesota Timberwolves,Mike,8,OVER,16-6,OVER,13.58
+Minnesota Timberwolves,Phil,6,UNDER,16-6,OVER,13.58
+Minnesota Timberwolves,Ryan,12,UNDER,16-6,OVER,13.58
+New Orleans Pelicans,Adonis,7,UNDER,7-15,UNDER,-2.94
+New Orleans Pelicans,Andy,9,OVER,7-15,UNDER,-2.94
+New Orleans Pelicans,Chester,9,UNDER,7-15,UNDER,-2.94
+New Orleans Pelicans,Jake,10,OVER,7-15,UNDER,-2.94
+New Orleans Pelicans,Mary,10,UNDER,7-15,UNDER,-2.94
+New Orleans Pelicans,Mike,11,UNDER,7-15,UNDER,-2.94
+New Orleans Pelicans,Phil,7,OVER,7-15,UNDER,-2.94
+New Orleans Pelicans,Ryan,11,OVER,7-15,UNDER,-2.94
+New York Knicks,Adonis,14,OVER,12-9,UNDER,-6.88
+New York Knicks,Andy,14,UNDER,12-9,UNDER,-6.88
+New York Knicks,Chester,11,UNDER,12-9,UNDER,-6.88
+New York Knicks,Jake,9,UNDER,12-9,UNDER,-6.88
+New York Knicks,Mary,14,OVER,12-9,UNDER,-6.88
+New York Knicks,Mike,11,UNDER,12-9,UNDER,-6.88
+New York Knicks,Phil,10,OVER,12-9,UNDER,-6.88
+New York Knicks,Ryan,14,UNDER,12-9,UNDER,-6.88
+Oklahoma City Thunder,Adonis,15,UNDER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Andy,15,UNDER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Chester,15,UNDER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Jake,14,UNDER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Mary,15,OVER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Mike,13,OVER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Phil,14,OVER,11-10,UNDER,-23.84
+Oklahoma City Thunder,Ryan,13,UNDER,11-10,UNDER,-23.84
+Orlando Magic,Adonis,8,UNDER,9-10,UNDER,-5.68
+Orlando Magic,Andy,8,UNDER,9-10,UNDER,-5.68
+Orlando Magic,Chester,6,OVER,9-10,UNDER,-5.68
+Orlando Magic,Jake,6,OVER,9-10,UNDER,-5.68
+Orlando Magic,Mary,7,UNDER,9-10,UNDER,-5.68
+Orlando Magic,Mike,14,OVER,9-10,UNDER,-5.68
+Orlando Magic,Phil,7,UNDER,9-10,UNDER,-5.68
+Orlando Magic,Ryan,9,OVER,9-10,UNDER,-5.68
+Philadelphia 76ers,Adonis,11,OVER,17-5,OVER,15.68
+Philadelphia 76ers,Andy,14,UNDER,17-5,OVER,15.68
+Philadelphia 76ers,Chester,14,UNDER,17-5,OVER,15.68
+Philadelphia 76ers,Jake,7,OVER,17-5,OVER,15.68
+Philadelphia 76ers,Mary,15,OVER,17-5,OVER,15.68
+Philadelphia 76ers,Mike,6,UNDER,17-5,OVER,15.68
+Philadelphia 76ers,Phil,6,UNDER,17-5,OVER,15.68
+Philadelphia 76ers,Ryan,13,UNDER,17-5,OVER,15.68
+Phoenix Suns,Adonis,7,UNDER,9-11,UNDER,-3.17
+Phoenix Suns,Andy,13,UNDER,9-11,UNDER,-3.17
+Phoenix Suns,Chester,10,UNDER,9-11,UNDER,-3.17
+Phoenix Suns,Jake,8,UNDER,9-11,UNDER,-3.17
+Phoenix Suns,Mary,12,UNDER,9-11,UNDER,-3.17
+Phoenix Suns,Mike,8,UNDER,9-11,UNDER,-3.17
+Phoenix Suns,Phil,8,OVER,9-11,UNDER,-3.17
+Phoenix Suns,Ryan,9,OVER,9-11,UNDER,-3.17
+Portland Trail Blazers,Adonis,13,OVER,14-7,OVER,16.06
+Portland Trail Blazers,Andy,7,UNDER,14-7,OVER,16.06
+Portland Trail Blazers,Chester,8,OVER,14-7,OVER,16.06
+Portland Trail Blazers,Jake,8,UNDER,14-7,OVER,16.06
+Portland Trail Blazers,Mary,9,UNDER,14-7,OVER,16.06
+Portland Trail Blazers,Mike,9,UNDER,14-7,OVER,16.06
+Portland Trail Blazers,Phil,12,UNDER,14-7,OVER,16.06
+Portland Trail Blazers,Ryan,14,OVER,14-7,OVER,16.06
+Sacramento Kings,Adonis,7,OVER,2-18,UNDER,-15
+Sacramento Kings,Andy,11,OVER,2-18,UNDER,-15
+Sacramento Kings,Chester,10,OVER,2-18,UNDER,-15
+Sacramento Kings,Jake,15,OVER,2-18,UNDER,-15
+Sacramento Kings,Mary,10,OVER,2-18,UNDER,-15
+Sacramento Kings,Mike,6,OVER,2-18,UNDER,-15
+Sacramento Kings,Phil,9,UNDER,2-18,UNDER,-15
+Sacramento Kings,Ryan,6,UNDER,2-18,UNDER,-15
+San Antonio Spurs,Adonis,9,UNDER,17-5,OVER,3.49
+San Antonio Spurs,Andy,15,OVER,17-5,OVER,3.49
+San Antonio Spurs,Chester,15,UNDER,17-5,OVER,3.49
+San Antonio Spurs,Jake,12,UNDER,17-5,OVER,3.49
+San Antonio Spurs,Mary,13,OVER,17-5,OVER,3.49
+San Antonio Spurs,Mike,13,OVER,17-5,OVER,3.49
+San Antonio Spurs,Phil,12,OVER,17-5,OVER,3.49
+San Antonio Spurs,Ryan,11,UNDER,17-5,OVER,3.49
+Toronto Raptors,Adonis,9,OVER,8-12,UNDER,-16.71
+Toronto Raptors,Andy,9,UNDER,8-12,UNDER,-16.71
+Toronto Raptors,Chester,11,UNDER,8-12,UNDER,-16.71
+Toronto Raptors,Jake,7,UNDER,8-12,UNDER,-16.71
+Toronto Raptors,Mary,8,UNDER,8-12,UNDER,-16.71
+Toronto Raptors,Mike,10,OVER,8-12,UNDER,-16.71
+Toronto Raptors,Phil,11,OVER,8-12,UNDER,-16.71
+Toronto Raptors,Ryan,15,UNDER,8-12,UNDER,-16.71
+Utah Jazz,Adonis,11,UNDER,5-17,UNDER,-23
+Utah Jazz,Andy,11,UNDER,5-17,UNDER,-23
+Utah Jazz,Chester,13,UNDER,5-17,UNDER,-23
+Utah Jazz,Jake,13,UNDER,5-17,UNDER,-23
+Utah Jazz,Mary,12,UNDER,5-17,UNDER,-23
+Utah Jazz,Mike,7,OVER,5-17,UNDER,-23
+Utah Jazz,Phil,8,UNDER,5-17,UNDER,-23
+Utah Jazz,Ryan,8,UNDER,5-17,UNDER,-23
+Washington Wizards,Adonis,15,OVER,7-14,UNDER,-8.74
+Washington Wizards,Andy,6,UNDER,7-14,UNDER,-8.74
+Washington Wizards,Chester,8,UNDER,7-14,UNDER,-8.74
+Washington Wizards,Jake,10,UNDER,7-14,UNDER,-8.74
+Washington Wizards,Mary,9,UNDER,7-14,UNDER,-8.74
+Washington Wizards,Mike,8,UNDER,7-14,UNDER,-8.74
+Washington Wizards,Phil,11,UNDER,7-14,UNDER,-8.74
+Washington Wizards,Ryan,15,UNDER,7-14,UNDER,-8.74

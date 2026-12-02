@@ -61,6 +61,8 @@ export_seeding_case("check-export/seeding", meta, standings, scores_tidy,
 
 # Site-theme charts, and each player's chance to win as of every date
 source("09-season-graphics.R")
+# The Updates tab reads frozen snapshots (12-save-update-snapshot.R)
+source("12-update-graphics.R")
 # Earlier dates come from the cache (committed with each build), so a day
 # only simulates the dates whose records changed
 # Each team's starting estimate sits between the pool's line and DARKO's
@@ -150,6 +152,134 @@ the tiebreakers split the places they cover.
 ```{r}
 if (nrow(chances)) place_table(chances)
 ```
+
+## Updates {.tabset}
+
+<!-- Each update reads only its snapshot in updates/<date>/, written once
+by 12-save-update-snapshot.R, so its numbers stay as they were that day.
+The words are written by hand for that day. Add the newest update first. -->
+
+### First quarter (December 1)
+
+```{r}
+q1 <- read_update("updates/2026-12-01") |>
+  update_read_extra("updates/2026-12-01")
+```
+
+Hello, everyone! The NBA finished its 311th game of the season on December 1,
+which is 25% of the 1,230. That makes it time for our first-quarter update.
+
+Unlike last year, I'm posting this one from first place. In my defense, the
+calendar picked the day, not me.
+
+#### Where we stand
+
+These are the standings after the games of December 1, with each player's
+chance to win from that day's simulations (see the Chance to win tab for how
+those work). The line under fourth place is the cutoff for the Over/Under
+playoffs.
+
+```{r}
+update_standings_table(q1, "q1_standings")
+```
+
+First place has changed hands nine times already. Phil has held it the most
+days (19), then me (17), Adonis (4), Andy (2), and Mary (opening night). Andy
+had the biggest week, climbing from sixth on November 24 to second.
+
+The chances tell a slightly different story than the standings. Ryan is
+seventh in points, but he has the second-best chance to finish first (18%).
+The last section, Teams that decide the race, shows which teams he needs.
+My 47% sounds good, but be wary of it: when this model was run on the last five seasons, leaders at 70% to
+90% finished first only 5 of 19 times.
+
+#### Most differentiating picks
+
+For each team, I took everyone's pick as a number (Over as plus the wager,
+Under as minus the wager) and found the group's average. A pick far from that
+average is one where you went your own way, so it is the pick that moves you
+the most compared with everyone else. These are each player's five farthest
+picks. A dark bar is on the right side of the line as of December 1, and a
+light bar is on the wrong side. Hover over a bar for the team's record.
+
+```{r}
+update_differentiating_charts(q1)
+```
+
+Ryan's five are worth +23 points right now, the best in the group. Adonis has the most
+differentiating pick of anyone: 15 points on the Wizards to go Over, while
+they are 7-14 and on pace for Under. And yes, I'm in first even though four
+of my five most differentiating picks are on the wrong side (the Celtics
+Under is the one holding up). My other picks are carrying me for now.
+
+#### Are the big wagers paying off?
+
+Each of us used every wager from 6 to 15 three times. This counts the picks
+on the right side of the line as of December 1, by wager size.
+
+```{r}
+update_wager_table(q1)
+```
+
+Not yet. As a group, our 15s are right 54% of the time and our 6 to 8 picks
+are right 60% of the time, so the picks we were surest about have done no
+better than the ones we weren't. Ryan is the exception at the top: all three
+of his 15s are right (the Pacers, Raptors, and Wizards, all Under), even
+though only 1 of his 9 to 11 picks is.
+
+#### How much things have moved
+
+Through November 10, each player's projected points moved by 23 points per
+day on average. Since then, it has been 9 points per day. The early noise is
+settling, but one bad week can still move anyone several places.
+
+```{r fig.height=6, fig.width=10}
+update_points_chart(q1, "Projected points through December 1")
+```
+
+#### Teams to watch
+
+As of December 1, 13 teams are on pace for Over and 17 for Under, and none
+have clinched yet. The biggest surprises are the Grizzlies (15-7 with a line
+of 29.5), the Lakers (16-5, line 45.5), and the Mavericks (12-8, line 33.5)
+on the high side, and the Thunder (11-10, line 62.5), the Jazz (5-17, line
+37.5), and the Hornets (5-14, line 38.5) on the low side.
+
+The teams closest to their lines are the Celtics (13-8, line 51.5) and the
+Nuggets (11-8, line 48.5). The Nuggets have switched between Over and Under
+pace four times since November 10, more than any other team, so expect them
+to keep moving the standings.
+
+Being on pace today is not the same as finishing there. This table gives each
+team's chance to finish Over from the December 1 simulations, the same ones
+behind the chances to win. The simulations agree with every team's current
+pace, but four teams are close to a coin flip: the Spurs (51%), the Celtics
+(50%), the Nets (48%), and the Nuggets (43%). On the other end, the Grizzlies
+are over 99% to finish Over, and the Thunder are under 2% (they would need to
+go 52-9 the rest of the way).
+
+```{r}
+update_team_chances_table(q1, projections)
+```
+
+#### Teams that decide the race
+
+For each of us, these are the three teams whose finish changes our chance to
+finish first the most, with our chance to finish first in the simulations
+where the team finishes the way to root for ("If it does") and where it
+doesn't ("If not"). For every player, the way to root is the way they picked.
+
+```{r}
+update_swing_table(q1)
+```
+
+Across the whole group, the Celtics and the Warriors move the race the most,
+and they are also my two biggest: my chance to finish first is 69% if the
+Warriors finish Under and 38% if they don't. Ryan's chance is 35% if the Heat
+finish Under and 11% if they don't. Andy's is 27% if the Spurs finish Over and
+6% if they don't, and the Spurs are one of the coin flips above.
+
+Next update at the halfway point in January. Good luck, everyone!
 
 ## Scenarios
 

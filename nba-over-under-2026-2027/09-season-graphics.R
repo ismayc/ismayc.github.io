@@ -194,7 +194,8 @@ chance_prior_center <- function(projections, season, weight, file) {
 chance_by_date <- function(standings_grid, projections, picks, n_sims = 100000,
                            prior_games = 20, strength_weight = 0.5,
                            n_games = 82, seed = 2027, cache = NULL,
-                           center = NULL, schedule = NULL, home_edge = 0.21) {
+                           center = NULL, schedule = NULL, home_edge = 0.21,
+                           detail_date = NULL) {
   set.seed(seed)
   players <- sort(unique(picks$player))
   signed <- picks |>
@@ -241,6 +242,7 @@ chance_by_date <- function(standings_grid, projections, picks, n_sims = 100000,
   U <- matrix(runif(n_sims * length(teams)), n_sims)
   U_rate <- matrix(runif(n_sims * length(teams)), n_sims)
   out <- vector("list", length(dates))
+  detail <- NULL
   for (k in seq_along(dates)) {
     d <- grid |> filter(date == dates[k])
     w <- d$current_wins[match(teams, d$team)]
@@ -253,7 +255,10 @@ chance_by_date <- function(standings_grid, projections, picks, n_sims = 100000,
     hit <- if (nrow(saved$results)) {
       filter(saved$results, date == dates[k], records == !!records)
     }
-    if (length(hit) && nrow(hit) == length(players)) {
+    # The detail date is always simulated, since the cache keeps no team
+    # results. The draws are the same, so its player chances match the cache.
+    is_detail <- !is.null(detail_date) && dates[k] == as.Date(detail_date)
+    if (!is_detail && length(hit) && nrow(hit) == length(players)) {
       out[[k]] <- hit
       next
     }
@@ -306,8 +311,24 @@ chance_by_date <- function(standings_grid, projections, picks, n_sims = 100000,
     place <- sapply(seq_along(players),
                     \(j) colMeans((rk <= j & j < rk + tied) / tied))
     colnames(place) <- paste0("p_place_", seq_along(players))
+    share <- top / rowSums(top)
+    if (is_detail) {
+      # For the Updates tab: each team's chance to finish Over, and each
+      # player's chance to finish first in the simulations where that team
+      # finishes Over and where it finishes Under
+      over <- dir == 1
+      n_over <- colSums(over)
+      first_over <- crossprod(over, share) / n_over
+      first_under <- crossprod(!over, share) / (n_sims - n_over)
+      detail <- list(
+        teams = tibble(team = teams, p_over = n_over / n_sims),
+        swing = tibble(team = rep(teams, length(players)),
+                       player = rep(players, each = length(teams)),
+                       p_first_over = as.vector(first_over),
+                       p_first_under = as.vector(first_under)))
+    }
     out[[k]] <- tibble(date = dates[k], player = players,
-                       p_first = colMeans(top / rowSums(top)),
+                       p_first = colMeans(share),
                        p_top4 = colMeans(rk <= 4),
                        # Once every game is played, every simulation agrees
                        final_rank = if (all(rem == 0)) as.integer(rk[1, ]) else NA_integer_,
@@ -317,7 +338,9 @@ chance_by_date <- function(standings_grid, projections, picks, n_sims = 100000,
   }
   results <- bind_rows(out)
   if (!is.null(cache)) saveRDS(list(settings = settings, results = results), cache)
-  select(results, -records)
+  results <- select(results, -records)
+  if (!is.null(detail_date)) attr(results, "detail") <- detail
+  results
 }
 
 chance_chart <- function(chances, measure = c("p_first", "p_top4")) {
