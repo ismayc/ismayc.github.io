@@ -38,11 +38,10 @@ for (i in seq_len(nrow(past_seasons))) {
   figs <- map(c(first = "p_first", top4 = "p_top4"), function(m) {
     fig <- fromJSON(plotly_json(chance_chart(chances, m), jsonedit = FALSE),
                     simplifyVector = FALSE)[c("data", "layout", "config")]
-    # chance_chart leaves dtick unset on a long season; in JSON that comes out
-    # as an empty list, which makes plotly label every date
-    if (!length(fig$layout$xaxis$dtick)) fig$layout$xaxis$dtick <- NULL
-    # Same for tick0, set only on a short span (added December 2, 2026)
-    if (!length(fig$layout$xaxis$tick0)) fig$layout$xaxis$tick0 <- NULL
+    # chance_chart leaves some x-axis settings unset (dtick on a long season,
+    # tick0, tickmode, and tickvals on a short one); in JSON an unset one
+    # comes out as an empty list, which makes plotly label every date
+    fig$layout$xaxis <- Filter(length, fig$layout$xaxis)
     fig
   })
   write_json(c(list(season = d$label, winner = winner, darko = !is.null(center)), figs),

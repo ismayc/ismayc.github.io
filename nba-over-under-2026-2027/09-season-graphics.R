@@ -352,8 +352,14 @@ chance_chart <- function(chances, measure = c("p_first", "p_top4")) {
            place = if ("final_rank" %in% names(chances)) final_rank else NA_integer_) |>
     arrange(desc(v), place)
   # Spread end labels so they never overlap (at least 4.5 points apart) and
-  # stay inside 0-100%: push down from the top, then back up from 0
-  gap <- 0.045
+  # stay inside 0-100%: push down from the top, then back up from 0.
+  # At 390px the legend takes one 19px row per two players, so the plot is
+  # 459px less 19px a row tall there. 0.045 of the eight-player plot is
+  # 17.2px, clear of the 17px labels; nine players (2020-21 to 2022-23)
+  # get the same 17.2px, since 0.045 let labels overlap at 390px on the
+  # 2022-23 page (December 2, 2026).
+  legend_rows <- ceiling(length(players) / 2)
+  gap <- max(0.045, 17.2 / (459 - 19 * legend_rows))
   y <- last$v
   for (i in seq_along(y)[-1]) y[i] <- min(y[i], y[i - 1] - gap)
   y[length(y)] <- max(y[length(y)], 0)
@@ -375,6 +381,12 @@ chance_chart <- function(chances, measure = c("p_first", "p_top4")) {
   short <- span < 45
   # Whole days apart (milliseconds), about four ticks
   day_step <- 86400000 * max(1, ceiling((span + 1) / 4))
+  # Longer spans label month starts, except one in the first 5.5% of the span:
+  # there its label sat under the y axis's 0% at 390px ("Nov" in 2023-24)
+  first <- min(chances$date)
+  months <- seq(lubridate::floor_date(first, "month"), max(chances$date) + 1,
+                by = "month")
+  months <- months[months >= first + 0.055 * span]
   plt <- plot_ly()
   for (pl in last$player) {
     d <- chances |> filter(player == pl)
@@ -387,24 +399,31 @@ chance_chart <- function(chances, measure = c("p_first", "p_top4")) {
     plt <- do.call(add_trace, args)
   }
   ref <- if (measure == "p_first") 1 / length(players) else 4 / length(players)
+  # One list for every end label: a second add_annotations() call repeated
+  # the first ("Final" twice on the past pages, found December 2, 2026)
+  end_label <- function(x, y, text) {
+    list(x = x, y = y, text = text, xanchor = "left", xshift = 6,
+         showarrow = FALSE, font = list(size = 12, color = ou_col$ink))
+  }
+  labels <- Map(end_label, as.character(last$date), last$label_y, last$text)
   if (is_final) {
-    plt <- plt |>
-      add_annotations(x = max(last$date), y = max(last$label_y) + 0.045,
-                      text = "<b>Final</b>", xanchor = "left", xshift = 6,
-                      showarrow = FALSE, font = list(size = 12, color = ou_col$ink))
+    # 0.05 up, not 0.045: the bold label's 18px box reached the top player
+    # label at 390px (2023-24 page, December 2, 2026)
+    labels <- c(list(end_label(as.character(max(last$date)),
+                               max(last$label_y) + 0.05, "<b>Final</b>")),
+                labels)
   }
   plt |>
-    add_annotations(data = last, x = ~date, y = ~label_y, text = ~text,
-                    xanchor = "left", xshift = 6, showarrow = FALSE,
-                    font = list(size = 12, color = ou_col$ink)) |>
     layout(
+      annotations = unname(labels),
       yaxis = list(title = "", tickformat = ".0%",
                    range = c(0, max(1, max(last$label_y) + if (is_final) 0.08 else 0.03)),
                    gridcolor = "#e6eae2", zeroline = FALSE),
       # Month names only, so the dates don't collide on a phone; in the
       # first weeks that repeated "Oct", so short spans show days
       xaxis = list(title = "", gridcolor = "#e6eae2",
-                   nticks = if (short) NULL else 6,
+                   tickmode = if (short) NULL else "array",
+                   tickvals = if (short) NULL else as.character(months),
                    dtick = if (short) day_step else NULL,
                    # Half a step in, so the first date label is not under
                    # the y axis's 0% at the left edge (390px, December 2026)
