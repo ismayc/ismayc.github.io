@@ -8,15 +8,17 @@ library(glue)
 if (!exists("season_path")) source("00-season-config.R")
 season <- season_label
 
-# Once the NBA Cup championship has been played, rerun the schedule finder to
-# pick up the two games per team that depend on Cup Group Play. This runs on
-# each build until the complete 82-game schedule is saved, then never again.
+# Rerun the schedule finder on each build until the complete 82-game schedule
+# is saved, then never again. This picks up the two games per team that
+# depend on NBA Cup Group Play as soon as basketball-reference lists them
+# (the knockout games, then the games set by their results). Until December
+# 4, 2026 it waited for the Cup final, so the page missed the quarterfinals.
 # A failed scrape only logs a message, so the daily build still finishes.
-if (Sys.Date() > as.Date(nba_cup_champ_date) &&
-    !file.exists(season_path(schedule_after_cup_file))) {
-  message("NBA Cup final (", nba_cup_champ_date, ") has been played and ",
-          schedule_after_cup_file, " does not exist yet. Rerunning the ",
-          "schedule finder.")
+if (!file.exists(season_path(schedule_after_cup_file)) ||
+    !schedule_is_complete(read_csv(season_path(schedule_after_cup_file),
+                                   show_col_types = FALSE))) {
+  message(schedule_after_cup_file, " is missing or short of 82 games a ",
+          "team. Rerunning the schedule finder.")
   load_schedule_function_only <- TRUE
   source(season_path("00-get_schedule.R"))
   rm(load_schedule_function_only)

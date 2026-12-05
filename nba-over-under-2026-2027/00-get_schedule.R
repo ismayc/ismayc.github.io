@@ -46,15 +46,15 @@ scrape_month <- function(month) {
 
 # Scrape basketball-reference and write the schedule CSV.
 #
-# Before the NBA Cup championship, basketball-reference lists 80 games per
-# team (the last two per team depend on Group Play), so this writes the
-# initial schedule. After the championship it writes the after-Cup schedule,
-# but only once every team has 82 games; otherwise it keeps the current file
-# and returns FALSE so the next run tries again. Home/away splits are not
-# checked: Cup knockout hosts get an extra home game (2025-26 had OKC and ORL
-# at 42 home, NYK and SAS at 40).
+# Until NBA Cup Group Play ends, basketball-reference lists 80 games per team
+# (the last two per team depend on Group Play), and this writes the initial
+# schedule. Once any Cup-dependent game is listed it writes the after-Cup
+# file instead, even while some teams are still short of 82 (on December 4,
+# 2026 the eight quarterfinalists had 81 until their next game was set).
+# Home/away splits are not checked: Cup knockout hosts get an extra home game
+# (2025-26 had OKC and ORL at 42 home, NYK and SAS at 40).
 #
-# Returns TRUE when the after-Cup schedule was written.
+# Returns TRUE when the complete (82 games a team) schedule was written.
 get_nba_schedule <- function() {
   nba_schedule_raw <- map_dfr(months, scrape_month)
 
@@ -73,28 +73,35 @@ get_nba_schedule <- function() {
   games_per_team <- tibble(team = c(nba_schedule$home_team,
                                     nba_schedule$away_team)) |>
     count(team)
-  incomplete <- games_per_team |> filter(n != 82)
-  complete <- nrow(incomplete) == 0 && nrow(games_per_team) == 30
 
   message("Scraped ", nrow(nba_schedule), " regular-season games ",
           "(a complete season is 1230).")
 
-  cup_final_played <- Sys.Date() > as.Date(nba_cup_champ_date)
+  # A scrape that lost a page or a team must not replace a good schedule
+  if (nrow(games_per_team) != 30 || any(games_per_team$n < 80)) {
+    message("The scraped schedule is short (", nrow(games_per_team),
+            " teams, fewest games ", min(games_per_team$n),
+            "). Keeping the existing schedule; rerun later.")
+    return(invisible(FALSE))
+  }
 
-  if (cup_final_played && complete) {
+  if (schedule_is_complete(nba_schedule)) {
     write_csv(nba_schedule, season_path(schedule_after_cup_file))
-    message("Wrote ", schedule_after_cup_file)
+    message("Wrote ", schedule_after_cup_file, " (complete, 82 games a team)")
     return(invisible(TRUE))
   }
 
-  if (cup_final_played) {
-    message("The NBA Cup final has been played but the schedule is not ",
-            "complete yet (", nrow(incomplete), " teams do not have 82 ",
-            "games). Keeping the existing schedule; rerun later.")
+  if (any(games_per_team$n > 80)) {
+    # The Cup knockout games and the games for teams out of the knockout
+    # appear soon after Group Play ends, well before the final. Save them
+    # now so the page lists them; later runs fill in the rest.
+    write_csv(nba_schedule, season_path(schedule_after_cup_file))
+    message("Wrote ", schedule_after_cup_file, " (partial: ",
+            sum(games_per_team$n < 82), " teams below 82 games until the ",
+            "Cup results set their last games)")
   } else {
     write_csv(nba_schedule, season_path(schedule_initial_file))
-    message("Wrote ", schedule_initial_file, " (before the NBA Cup final on ",
-            nba_cup_champ_date, ")")
+    message("Wrote ", schedule_initial_file, " (no Cup-dependent games yet)")
   }
   invisible(FALSE)
 }

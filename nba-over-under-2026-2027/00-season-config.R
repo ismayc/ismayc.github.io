@@ -49,8 +49,15 @@ season_path <- function(...) {
   }
 }
 
-# The schedule to use right now: the complete post-Cup schedule once it
-# exists, the 80-game initial schedule before that.
+# TRUE when a schedule has all 30 teams at 82 games (the Cup final excluded)
+schedule_is_complete <- function(schedule) {
+  n <- table(c(schedule$home_team, schedule$away_team))
+  length(n) == 30 && all(n == 82)
+}
+
+# The schedule to use right now: the after-Cup schedule once Cup-dependent
+# games are listed (partial until every team has 82), the 80-game initial
+# schedule before that.
 current_schedule_file <- function() {
   if (file.exists(season_path(schedule_after_cup_file))) {
     season_path(schedule_after_cup_file)
