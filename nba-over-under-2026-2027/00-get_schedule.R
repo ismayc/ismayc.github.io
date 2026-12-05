@@ -85,6 +85,18 @@ get_nba_schedule <- function() {
     return(invisible(FALSE))
   }
 
+  # The Cup final does not count toward the regular season and is dropped by
+  # its date above. A team past 82 means it slipped through (a wrong
+  # nba_cup_champ_date, most likely), so keep the old file and say so.
+  over <- games_per_team |> filter(n > 82)
+  if (nrow(over)) {
+    warning("Teams with more than 82 games: ",
+            paste0(over$team, " (", over$n, ")", collapse = ", "),
+            ". Is the NBA Cup final on ", nba_cup_champ_date, "? Keeping ",
+            "the existing schedule.")
+    return(invisible(FALSE))
+  }
+
   if (schedule_is_complete(nba_schedule)) {
     write_csv(nba_schedule, season_path(schedule_after_cup_file))
     message("Wrote ", schedule_after_cup_file, " (complete, 82 games a team)")
