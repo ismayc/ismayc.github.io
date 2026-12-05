@@ -89,4 +89,16 @@ jobs:
         working-directory: ${{ github.workspace }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run quarto-netlify.yaml --ref master
+        # The dispatch API can return a short-lived HTTP 500 (December 5, 2026,
+        # run 47554877890), which left a pushed build without a deploy. Try
+        # again before the step fails.
+        run: |
+          for attempt in 1 2 3 4; do
+            if gh workflow run quarto-netlify.yaml --ref master; then
+              exit 0
+            fi
+            echo "Dispatch attempt $attempt failed"
+            [ "$attempt" -lt 4 ] && sleep $((attempt * 20))
+          done
+          echo "::error::Could not dispatch quarto-netlify.yaml after 4 attempts"
+          exit 1
