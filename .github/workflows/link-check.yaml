@@ -8,6 +8,10 @@ name: link-check
 # "unable to verify the first certificate", November 26, 2026). Browsers fetch
 # the missing certificate themselves, but lychee cannot, so it is excluded too.
 # 403 and 429 count as reachable: some sites refuse bots but work in a browser.
+# A failed request waits 10 seconds, then 20, before its two retries. With the
+# default 1 second wait, a short 500 from chesterismay.com itself on
+# December 8, 2026 (run 47982897841) failed 7 of the 9 canonical links, which
+# all answered 200 minutes later.
 
 on:
   schedule:
@@ -44,6 +48,7 @@ jobs:
             --max-concurrency 8
             --timeout 30
             --max-retries 2
+            --retry-wait-time 10
             --accept '200..=299,403,429'
             --exclude 'linkedin\.com'
             --exclude 'causeweb\.org'
