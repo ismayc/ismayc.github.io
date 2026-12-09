@@ -57,6 +57,7 @@ const repos = [
   "sports-trackers",
   "sql-tutorial",
   "text-adder",
+  "thinking-critically-python",
   "tracking-study",
   "unrivaled-schedule",
   "us-states-quiz-app",

@@ -65,6 +65,7 @@ http://chester.netlify.app/*   https://chesterismay.com/:splat  301!
 /sql-tutorial/*  https://ismayc.github.io/sql-tutorial/:splat  200
 /talks/*  https://ismayc.github.io/talks/:splat  200
 /text-adder/*  https://ismayc.github.io/text-adder/:splat  200
+/thinking-critically-python/*  https://ismayc.github.io/thinking-critically-python/:splat  200
 /tracking-study/*  https://ismayc.github.io/tracking-study/:splat  200
 /unrivaled-schedule/*  https://ismayc.github.io/unrivaled-schedule/:splat  200
 /us-states-quiz-app/*  https://ismayc.github.io/us-states-quiz-app/:splat  200
