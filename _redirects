@@ -14,6 +14,7 @@ http://chester.netlify.app/*   https://chesterismay.com/:splat  301!
 # reachable at the same path on chesterismay.com. No date here on purpose:
 # the weekly workflow commits only when the output changes.
 /AllKlaro/*  https://ismayc.github.io/AllKlaro/:splat  200
+/attendance-study/*  https://ismayc.github.io/attendance-study/:splat  200
 /basketball-data-science/*  https://ismayc.github.io/basketball-data-science/:splat  200
 /causeweb2017/*  https://ismayc.github.io/causeweb2017/:splat  200
 /chemistr-book/*  https://ismayc.github.io/chemistr-book/:splat  200

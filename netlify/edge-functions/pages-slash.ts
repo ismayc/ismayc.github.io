@@ -7,6 +7,7 @@
 // function does it. Only the paths listed in config run it.
 const repos = [
   "AllKlaro",
+  "attendance-study",
   "basketball-data-science",
   "causeweb2017",
   "chemistr-book",

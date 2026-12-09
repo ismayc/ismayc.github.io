@@ -63,27 +63,27 @@ format:
 
 ### ⛹️ Basketball Data Science
 
-[**Basketball Data Science: Studies, Tools, and Standards**](https://ismayc.github.io/basketball-data-science/){target="_blank"} — a growing collection of evidence-based basketball research studies spanning 45 NBA seasons, the WNBA and G League, over 56,000 college player-seasons, and millions of tracking frames and shot records. Topics include player measurement trends, 2-for-1 possession strategy, tracking-data quality, player and lineup valuation, shot selection, and draft evaluation. Every analysis is implemented in both R and Python and reconciled to numeric tolerance before publication, with DuckDB SQL layers and auto-generated scouting reports for all 30 NBA teams.
+[**Basketball Data Science: Studies, Tools, and Standards**](https://chesterismay.com/basketball-data-science/){target="_blank"} — a growing collection of evidence-based basketball research studies spanning 45 NBA seasons, the WNBA and G League, over 56,000 college player-seasons, and millions of tracking frames and shot records. Topics include player measurement trends, 2-for-1 possession strategy, tracking-data quality, player and lineup valuation, shot selection, and draft evaluation. Every analysis is implemented in both R and Python and reconciled to numeric tolerance before publication, with DuckDB SQL layers and auto-generated scouting reports for all 30 NBA teams.
 
 New analyses:
 
-- [**Does winning fill the arena, and what else does?**](https://ismayc.github.io/attendance-study/){target="_blank"} 🎟️, home crowds in 49,108 NBA games since 1983-84 and 6,494 WNBA games since 1997. Each +10 points of record adds 3.2 points of NBA arena capacity. Early in a season, last season's record counts more; by the last third, this season's does. Caitlin Clark's 2024 Fever added 89% to WNBA road crowds.
-- [**Which fouls do officials call most, and who calls them?**](https://ismayc.github.io/fouls-study/){target="_blank"} 🦓, every foul and violation in the play-by-play of 35,492 NBA games since 1996-97 and 6,469 WNBA games since 1997. The shooting foul has led the NBA every season since 2000-01, and the shot clock violation is overtaking traveling. NBA officials differ from their crewmates in the same games by 9.8% (sd) in how many fouls they call, and one season predicts the next at r = 0.70.
-- [**Is a "kill" anything more than a good stop rate?**](https://ismayc.github.io/kills-study/){target="_blank"} 🛑, every run of three straight defensive stops in 31,197 NBA games since 2000-01 and 3,880 WNBA games since 2009. Stop rate alone explains 90% of the variation in NBA team kill rates, and stops come no streakier than chance would give. The record is 22 straight scoreless opponent possessions, reached twice.
-- [**How big a lead is safe, and is it still safe?**](https://ismayc.github.io/safe-lead-study/){target="_blank"} 🛟, the score at fixed moments of 35,492 NBA and 6,469 WNBA games since the late 1990s. NBA teams down 10 to 14 entering the fourth quarter won 5.8% of the time in the first five seasons and 10.1% in the last five, and it takes about 20 points to be safe. WNBA samples are too small to say either way.
-- [**Did NBA offenses become solar systems?**](https://ismayc.github.io/heliocentrism-study/){target="_blank"} ☀️, 30 seasons of assisted-basket shot-creation data (1996-97 to 2025-26 NBA, 1997-2026 WNBA) showing NBA stars create a *smaller* share of their team's points than in the mid-1990s (season-total top-scorer share down from 25.9% to 22.0%), while WNBA creation has stayed about as spread out.
-- [**The Elam Ending**](https://ismayc.github.io/elam-ending-study/){target="_blank"} ⏳, a replay of three NBA and WNBA seasons under the Elam Ending's target-score, clock-off finish. The winner changes in just 3–4.8% of games, while a close game's final two minutes stretch from under 5 real minutes to over 10.
-- [**Does Game 1 shoot cold from three?**](https://ismayc.github.io/playoff-series-study/){target="_blank"} 🧊, a pre-registered look at every NBA and WNBA postseason since the 1980s/1990s. Neither league shows a Game 1 three-point accuracy dip, though NBA teams take meaningfully fewer threes early in a series, climbing back up through Game 7.
-- [**The Mebound**](https://ismayc.github.io/mebounds/){target="_blank"} 🏀, a WNBA-and-NBA play-by-play study of Angel Reese's signature stat. Across two million events and 4,434 games, she recovers her own misses at three to four times the league rate while carrying league-leading rebound volume: a combination no player in either league matches.
-- [**Draft value by team and college**](https://ismayc.github.io/draft-potential-by-team/analysis/){target="_blank"} 🎯, which prices every pick slot from 27 draft classes and asks who beats the price. Oklahoma City leads at +489 Win Shares above slot, yet 27 of 30 franchise intervals cross zero, and the era's biggest steal went first overall. Paired with an [interactive viewer](https://ismayc.github.io/draft-potential-by-team/){target="_blank"} of every lottery and draft board since 1989.
-- [**Are NBA players really getting shorter?**](https://ismayc.github.io/jersey-height-study/){target="_blank"} 📏, 45 seasons of NBA rosters showing the apparent decline is mostly explained by a 2019 measurement-rule change, not players actually getting smaller.
-- [**Does college production beat the scouts?**](https://ismayc.github.io/draft-study/){target="_blank"} 🎓, a draft-value model with an era holdout that returns an honest negative result — box-score production doesn't beat scouting consensus.
-- [**The end-of-quarter 2-for-1**](https://ismayc.github.io/playbyplay-study/){target="_blank"} ⏱️, a full season of NBA play-by-play testing whether the classic late-quarter strategy actually pays off.
-- [**Shot quality across three leagues**](https://ismayc.github.io/shot-quality-study/){target="_blank"} 🏀, an xMake/xPTS shot model spanning three NBA seasons, the WNBA, and the G League, separating shot selection from shot-making with a persistence and empirical-Bayes projection.
-- [**Player and lineup value with honest error bars**](https://ismayc.github.io/lineup-valuation-study/){target="_blank"} 📊, a RAPM-family valuation of players and lineups across the 2023-24 and 2025-26 seasons.
-- [**Ten years of NBA tracking data**](https://ismayc.github.io/tracking-study/){target="_blank"} 🛰️, 7.5 million frames of raw SportVU tracking at 25 Hz, surfacing a clock-latency trap and validating movement trends across the tracking era.
-- [**Scouting one-pagers for all 30 teams**](https://ismayc.github.io/nba-scouting-onepagers/){target="_blank"} 📋, auto-generated opponent scouting reports for the full 2025-26 NBA season.
-- [**Do players perform better in contract years?**](https://ismayc.github.io/contract-year-study/){target="_blank"} 💰, 27 seasons of free agency (1999-00 to 2025-26) testing the contract-year effect — role players get a small lift (+0.21 Box Plus/Minus per 100 possessions), stars show none.
+- [**Does winning fill the arena, and what else does?**](https://chesterismay.com/attendance-study/){target="_blank"} 🎟️, home crowds in 49,108 NBA games since 1983-84 and 6,494 WNBA games since 1997. Each +10 points of record adds 3.2 points of NBA arena capacity. Early in a season, last season's record counts more; by the last third, this season's does. Caitlin Clark's 2024 Fever added 89% to WNBA road crowds.
+- [**Which fouls do officials call most, and who calls them?**](https://chesterismay.com/fouls-study/){target="_blank"} 🦓, every foul and violation in the play-by-play of 35,492 NBA games since 1996-97 and 6,469 WNBA games since 1997. The shooting foul has led the NBA every season since 2000-01, and the shot clock violation is overtaking traveling. NBA officials differ from their crewmates in the same games by 9.8% (sd) in how many fouls they call, and one season predicts the next at r = 0.70.
+- [**Is a "kill" anything more than a good stop rate?**](https://chesterismay.com/kills-study/){target="_blank"} 🛑, every run of three straight defensive stops in 31,197 NBA games since 2000-01 and 3,880 WNBA games since 2009. Stop rate alone explains 90% of the variation in NBA team kill rates, and stops come no streakier than chance would give. The record is 22 straight scoreless opponent possessions, reached twice.
+- [**How big a lead is safe, and is it still safe?**](https://chesterismay.com/safe-lead-study/){target="_blank"} 🛟, the score at fixed moments of 35,492 NBA and 6,469 WNBA games since the late 1990s. NBA teams down 10 to 14 entering the fourth quarter won 5.8% of the time in the first five seasons and 10.1% in the last five, and it takes about 20 points to be safe. WNBA samples are too small to say either way.
+- [**Did NBA offenses become solar systems?**](https://chesterismay.com/heliocentrism-study/){target="_blank"} ☀️, 30 seasons of assisted-basket shot-creation data (1996-97 to 2025-26 NBA, 1997-2026 WNBA) showing NBA stars create a *smaller* share of their team's points than in the mid-1990s (season-total top-scorer share down from 25.9% to 22.0%), while WNBA creation has stayed about as spread out.
+- [**The Elam Ending**](https://chesterismay.com/elam-ending-study/){target="_blank"} ⏳, a replay of three NBA and WNBA seasons under the Elam Ending's target-score, clock-off finish. The winner changes in just 3–4.8% of games, while a close game's final two minutes stretch from under 5 real minutes to over 10.
+- [**Does Game 1 shoot cold from three?**](https://chesterismay.com/playoff-series-study/){target="_blank"} 🧊, a pre-registered look at every NBA and WNBA postseason since the 1980s/1990s. Neither league shows a Game 1 three-point accuracy dip, though NBA teams take meaningfully fewer threes early in a series, climbing back up through Game 7.
+- [**The Mebound**](https://chesterismay.com/mebounds/){target="_blank"} 🏀, a WNBA-and-NBA play-by-play study of Angel Reese's signature stat. Across two million events and 4,434 games, she recovers her own misses at three to four times the league rate while carrying league-leading rebound volume: a combination no player in either league matches.
+- [**Draft value by team and college**](https://chesterismay.com/draft-potential-by-team/analysis/){target="_blank"} 🎯, which prices every pick slot from 27 draft classes and asks who beats the price. Oklahoma City leads at +489 Win Shares above slot, yet 27 of 30 franchise intervals cross zero, and the era's biggest steal went first overall. Paired with an [interactive viewer](https://chesterismay.com/draft-potential-by-team/){target="_blank"} of every lottery and draft board since 1989.
+- [**Are NBA players really getting shorter?**](https://chesterismay.com/jersey-height-study/){target="_blank"} 📏, 45 seasons of NBA rosters showing the apparent decline is mostly explained by a 2019 measurement-rule change, not players actually getting smaller.
+- [**Does college production beat the scouts?**](https://chesterismay.com/draft-study/){target="_blank"} 🎓, a draft-value model with an era holdout that returns an honest negative result — box-score production doesn't beat scouting consensus.
+- [**The end-of-quarter 2-for-1**](https://chesterismay.com/playbyplay-study/){target="_blank"} ⏱️, a full season of NBA play-by-play testing whether the classic late-quarter strategy actually pays off.
+- [**Shot quality across three leagues**](https://chesterismay.com/shot-quality-study/){target="_blank"} 🏀, an xMake/xPTS shot model spanning three NBA seasons, the WNBA, and the G League, separating shot selection from shot-making with a persistence and empirical-Bayes projection.
+- [**Player and lineup value with honest error bars**](https://chesterismay.com/lineup-valuation-study/){target="_blank"} 📊, a RAPM-family valuation of players and lineups across the 2023-24 and 2025-26 seasons.
+- [**Ten years of NBA tracking data**](https://chesterismay.com/tracking-study/){target="_blank"} 🛰️, 7.5 million frames of raw SportVU tracking at 25 Hz, surfacing a clock-latency trap and validating movement trends across the tracking era.
+- [**Scouting one-pagers for all 30 teams**](https://chesterismay.com/nba-scouting-onepagers/){target="_blank"} 📋, auto-generated opponent scouting reports for the full 2025-26 NBA season.
+- [**Do players perform better in contract years?**](https://chesterismay.com/contract-year-study/){target="_blank"} 💰, 27 seasons of free agency (1999-00 to 2025-26) testing the contract-year effect — role players get a small lift (+0.21 Box Plus/Minus per 100 possessions), stars show none.
 
 ### 🧩 Puzzles & Games
 
@@ -99,39 +99,39 @@ New analyses:
 
 ### 🏟️ Sports Viewers
 
-A family of unofficial, timezone-aware schedule and bracket viewers that run entirely in your browser — game times in your local timezone, where to watch, live scores, standings, and calendar export. Start at the [Sports Trackers hub](https://ismayc.github.io/sports-trackers/){target="_blank"}, which shows which leagues have games today, or jump straight in:
+A family of unofficial, timezone-aware schedule and bracket viewers that run entirely in your browser — game times in your local timezone, where to watch, live scores, standings, and calendar export. Start at the [Sports Trackers hub](https://chesterismay.com/sports-trackers/){target="_blank"}, which shows which leagues have games today, or jump straight in:
 
-- [**World Cup 2026**](https://ismayc.github.io/world-cup-viewer/){target="_blank"} ⚽ — every fixture across the tournament, with group standings, FIFA tie-breakers, and the knockout bracket
-- [**Euro 2024**](https://ismayc.github.io/football-euros-viewer/){target="_blank"} ⚽ — every fixture in your timezone, with group standings, UEFA tie-breakers, clinch/elimination math, and the knockout bracket
-- [**Copa América 2024**](https://ismayc.github.io/copa-america-viewer/){target="_blank"} ⚽ — every fixture in your timezone, with bracket, group standings, CONMEBOL tie-breakers, and clinch detection
-- [**Women's World Cup 2023**](https://ismayc.github.io/womens-world-cup-viewer/){target="_blank"} ⚽ — all 64 matches in your timezone, with group standings, tie-breakers, and the knockout bracket
-- [**NBA**](https://ismayc.github.io/nba-schedule/){target="_blank"} 🏀 — the full season, playoff bracket with play-in, conference standings, and league leaders
-- [**WNBA**](https://ismayc.github.io/wnba-schedule/){target="_blank"} 🏀 — the WNBA season with weekly calendar, playoff bracket, and league leaders
-- [**Unrivaled**](https://ismayc.github.io/unrivaled-schedule/){target="_blank"} 🏀 — the 3-on-3 women's league: every game in your timezone with where to watch, the standings, the playoff bracket, box scores, league leaders, and past seasons back to 2025
-- [**FIBA Women's World Cup 2026**](https://ismayc.github.io/fiba-womens-world-cup-viewer/){target="_blank"} 🏀 — all 36 games in Berlin in your timezone, with group standings and the final-phase bracket
-- [**FIBA Men's World Cup 2023**](https://ismayc.github.io/fiba-mens-world-cup-viewer/){target="_blank"} 🏀 — all 92 games across the Philippines, Japan, and Indonesia in your timezone, with group standings, the second round, and the knockout bracket
-- [**NFL**](https://ismayc.github.io/nfl-schedule/){target="_blank"} 🏈 — the 2026 week-by-week slate, standings with division seeding, and the playoff bracket
-- [**Premier League**](https://ismayc.github.io/premier-league/){target="_blank"} ⚽ — fixtures, the live table with home/away splits, player leaderboards, and every final table since 1992–93
-- [**Men's**](https://ismayc.github.io/mens-march-madness/){target="_blank"} and [**Women's March Madness**](https://ismayc.github.io/womens-march-madness/){target="_blank"} 🏀 — the full NCAA Division I tournament brackets, every game
+- [**World Cup 2026**](https://chesterismay.com/world-cup-viewer/){target="_blank"} ⚽ — every fixture across the tournament, with group standings, FIFA tie-breakers, and the knockout bracket
+- [**Euro 2024**](https://chesterismay.com/football-euros-viewer/){target="_blank"} ⚽ — every fixture in your timezone, with group standings, UEFA tie-breakers, clinch/elimination math, and the knockout bracket
+- [**Copa América 2024**](https://chesterismay.com/copa-america-viewer/){target="_blank"} ⚽ — every fixture in your timezone, with bracket, group standings, CONMEBOL tie-breakers, and clinch detection
+- [**Women's World Cup 2023**](https://chesterismay.com/womens-world-cup-viewer/){target="_blank"} ⚽ — all 64 matches in your timezone, with group standings, tie-breakers, and the knockout bracket
+- [**NBA**](https://chesterismay.com/nba-schedule/){target="_blank"} 🏀 — the full season, playoff bracket with play-in, conference standings, and league leaders
+- [**WNBA**](https://chesterismay.com/wnba-schedule/){target="_blank"} 🏀 — the WNBA season with weekly calendar, playoff bracket, and league leaders
+- [**Unrivaled**](https://chesterismay.com/unrivaled-schedule/){target="_blank"} 🏀 — the 3-on-3 women's league: every game in your timezone with where to watch, the standings, the playoff bracket, box scores, league leaders, and past seasons back to 2025
+- [**FIBA Women's World Cup 2026**](https://chesterismay.com/fiba-womens-world-cup-viewer/){target="_blank"} 🏀 — all 36 games in Berlin in your timezone, with group standings and the final-phase bracket
+- [**FIBA Men's World Cup 2023**](https://chesterismay.com/fiba-mens-world-cup-viewer/){target="_blank"} 🏀 — all 92 games across the Philippines, Japan, and Indonesia in your timezone, with group standings, the second round, and the knockout bracket
+- [**NFL**](https://chesterismay.com/nfl-schedule/){target="_blank"} 🏈 — the 2026 week-by-week slate, standings with division seeding, and the playoff bracket
+- [**Premier League**](https://chesterismay.com/premier-league/){target="_blank"} ⚽ — fixtures, the live table with home/away splits, player leaderboards, and every final table since 1992–93
+- [**Men's**](https://chesterismay.com/mens-march-madness/){target="_blank"} and [**Women's March Madness**](https://chesterismay.com/womens-march-madness/){target="_blank"} 🏀 — the full NCAA Division I tournament brackets, every game
 
 Related: the [**NBA Player Finder**](https://chesterismay.com/nba-player-finder/){target="_blank"} searches current NBA rosters. Fill in what you saw (a jersey number, a height, an age, or a team) and it names the player, with rosters refreshed every Monday.
 
 ### 🎓 Learning & Quiz Apps
 
-- [**Probability Distribution Viewer**](https://ismayc.github.io/ProbApp/){target="_blank"} 🎲 — a Shiny app for exploring and calculating probabilities for normal, binomial, Poisson, and other distributions
-- [**US State/District Shape Quiz**](https://ismayc.github.io/us-states-quiz-app/){target="_blank"} 🦅 — an interactive quiz on US state shapes, capitals, and major cities, built with [leaflet](https://rstudio.github.io/leaflet/)
-- [**German Federal State Shape Quiz**](https://ismayc.github.io/german-states-quiz-app/){target="_blank"} 🇩🇪 — a similar quiz on the shapes and cities of Germany's federal states
-- [**SQL Tutorial**](https://ismayc.github.io/sql-tutorial/){target="_blank"} 🗄️ — an interactive, browser-based SQL tutorial with hands-on exercises against Pacific Northwest towns and flights data, powered by sql.js (SQLite in WebAssembly), so no database install is required
+- [**Probability Distribution Viewer**](https://chesterismay.com/ProbApp/){target="_blank"} 🎲 — a Shiny app for exploring and calculating probabilities for normal, binomial, Poisson, and other distributions
+- [**US State/District Shape Quiz**](https://chesterismay.com/us-states-quiz-app/){target="_blank"} 🦅 — an interactive quiz on US state shapes, capitals, and major cities, built with [leaflet](https://rstudio.github.io/leaflet/)
+- [**German Federal State Shape Quiz**](https://chesterismay.com/german-states-quiz-app/){target="_blank"} 🇩🇪 — a similar quiz on the shapes and cities of Germany's federal states
+- [**SQL Tutorial**](https://chesterismay.com/sql-tutorial/){target="_blank"} 🗄️ — an interactive, browser-based SQL tutorial with hands-on exercises against Pacific Northwest towns and flights data, powered by sql.js (SQLite in WebAssembly), so no database install is required
 
 ### 🖥️ macOS Menu Bar Apps
 
-- [**Text Adder**](https://ismayc.github.io/text-adder/){target="_blank"} — persistent, styled text overlays while screen sharing: lower-thirds, break timers, and quick phrases
+- [**Text Adder**](https://chesterismay.com/text-adder/){target="_blank"} — persistent, styled text overlays while screen sharing: lower-thirds, break timers, and quick phrases
 - [**Sash**](https://github.com/ismayc/sash){target="_blank"} — snaps windows into custom layouts with drag-to-snap zones, a layout designer, and keyboard shortcuts — FancyZones for Mac. Its auto-arrange mode is one toggle that keeps a whole screen tiled automatically
 
 ### 🗣️ AI Tools
 
-- [**AllKlaro**](https://ismayc.github.io/AllKlaro/){target="_blank"} — live, fully local speech translation between German, English, and Spanish, powered by Whisper, Silero VAD, and Ollama on Apple Silicon
-- [**Corral**](https://ismayc.github.io/corral/){target="_blank"} — a local browser workspace for [herdr](https://github.com/herdrdev/herdr){target="_blank"} spaces: click a project and Claude Code opens in its folder in a real terminal, tiled in Sash-style layouts, with agent status, categories, a file tree, and terminals that survive a closed tab ([GitHub](https://github.com/ismayc/corral){target="_blank"})
+- [**AllKlaro**](https://chesterismay.com/AllKlaro/){target="_blank"} — live, fully local speech translation between German, English, and Spanish, powered by Whisper, Silero VAD, and Ollama on Apple Silicon
+- [**Corral**](https://chesterismay.com/corral/){target="_blank"} — a local browser workspace for [herdr](https://github.com/herdrdev/herdr){target="_blank"} spaces: click a project and Claude Code opens in its folder in a real terminal, tiled in Sash-style layouts, with agent status, categories, a file tree, and terminals that survive a closed tab ([GitHub](https://github.com/ismayc/corral){target="_blank"})
 
 ---
 
@@ -145,7 +145,7 @@ Many of these live in the [ModernDive organization on GitHub](https://moderndive
 - [**moderndive**](https://moderndive.github.io/moderndive){target="_blank"} — companion to the ModernDive book: tidyverse-friendly introductory linear regression plus all datasets used in the book ([CRAN](https://cran.r-project.org/package=moderndive){target="_blank"} · [GitHub](https://github.com/moderndive/moderndive){target="_blank"})
 - [**fivethirtyeight**](https://fivethirtyeight-r.netlify.app){target="_blank"} — access to FiveThirtyEight datasets ([CRAN](https://cran.r-project.org/package=fivethirtyeight){target="_blank"} · [GitHub](https://github.com/rudeboybert/fivethirtyeight){target="_blank"})
 - [**thesisdown**](https://github.com/ismayc/thesisdown){target="_blank"} — thesis templates in R Markdown ([GitHub](https://github.com/ismayc/thesisdown){target="_blank"})
-- [**simstreams**](https://ismayc.github.io/simstreams/){target="_blank"} — parallel simulation experiments on a multicore personal computer, the R package behind *Parallel Simulation Experiments on a Personal Computer* ([GitHub](https://github.com/ismayc/simstreams){target="_blank"})
+- [**simstreams**](https://chesterismay.com/simstreams/){target="_blank"} — parallel simulation experiments on a multicore personal computer, the R package behind *Parallel Simulation Experiments on a Personal Computer* ([GitHub](https://github.com/ismayc/simstreams){target="_blank"})
 
 ### R Data Packages
 
@@ -163,7 +163,7 @@ Tidy, documented datasets ready for teaching, in the spirit of `nycflights13`:
 ### Python Packages
 
 - [**moderndive**](https://moderndive.readthedocs.io){target="_blank"} — Python companion to the ModernDive book: a tidy simulation-inference grammar, regression helpers, datasets, and dual-engine plotly/plotnine plots ([PyPI](https://pypi.org/project/moderndive/){target="_blank"} · [GitHub](https://github.com/moderndive/moderndive-python){target="_blank"})
-- [**simstreams**](https://ismayc.github.io/simstreams-python/){target="_blank"} — Python companion to the `simstreams` R package: parallel simulation experiments on a multicore personal computer, including the Chapter 6 SIRD epidemic case study ([GitHub](https://github.com/ismayc/simstreams-python){target="_blank"})
+- [**simstreams**](https://chesterismay.com/simstreams-python/){target="_blank"} — Python companion to the `simstreams` R package: parallel simulation experiments on a multicore personal computer, including the Chapter 6 SIRD epidemic case study ([GitHub](https://github.com/ismayc/simstreams-python){target="_blank"})
 
 ---
 
@@ -171,7 +171,7 @@ Tidy, documented datasets ready for teaching, in the spirit of `nycflights13`:
 
 ### Teaching Tools
 - [**Chem 101/102 R templates and tools**](https://github.com/ismayc/chemistr)  
-  → [Help Manual](https://ismayc.github.io/chemistr-book)
+  → [Help Manual](https://chesterismay.com/chemistr-book)
 
 ### Educational Outreach
 - [Creating a simple R Markdown template package](/ecots2k16/template_pkg.qmd)
