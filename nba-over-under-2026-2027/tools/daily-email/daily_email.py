@@ -377,6 +377,10 @@ def window(new, old):
         d = {k: t1[k] - (t0[k] if t0 else 0) for k in COUNT_KEYS}
         d = {k: max(0, js_round(v)) for k, v in d.items()}   # float32 averages: round to whole counts
         d["gp"] = g
+        # games his current team played in the same window, from each point's team records
+        # (so a player traded between the points is counted with his new team)
+        tn, to = new["teams"].get(a[-1]), (old or {}).get("teams", {}).get(a[-1])
+        d["team_gp"] = (sum(tn) - (sum(to) if to else 0)) if tn else None
         d["team"] = a[-1]
         d["fp"] = fp_of(d)
         out[a[0]] = d
@@ -438,8 +442,15 @@ def fantasy(day, cache_dir=None):
     # A one-night window can hold two games when ESPN's season totals lagged a game at the
     # earlier saved point (Giannis on November 27, 2026: his November 25 and 27 games summed).
     # The change cannot be split into games, so keep one-game rows only and name the rest.
-    night_top = top({k: v for k, v in night.items() if v["gp"] == 1}, 10, lambda r: -r["fp"])
-    night_multi = sorted((dict(name=k, **v) for k, v in night.items() if v["gp"] > 1), key=lambda r: r["name"])
+    # A lagged game also shows up alone when the team did not play again in the window
+    # (Wembanyama on December 10, 2026: his December 8 game, team games unchanged), so a
+    # row also needs its team's games to have risen. In the saved days to December 10, the
+    # 11:00 UTC save missed late games for up to 45 players a window.
+    def one_game(v):
+        return v["gp"] == 1 and (v["team_gp"] is None or v["team_gp"] >= 1)
+
+    night_top = top({k: v for k, v in night.items() if one_game(v)}, 10, lambda r: -r["fp"])
+    night_multi = sorted((dict(name=k, **v) for k, v in night.items() if not one_game(v)), key=lambda r: r["name"])
     week_top = top(week, 10, lambda r: (-(r["fp"] / r["gp"]), -r["gp"]), min_gp=2)
     week_by_mgr = {m: 0.0 for m in managers}
     games_by_mgr = {m: 0 for m in managers}
@@ -672,9 +683,10 @@ def render(day, ou, fa):
             body.append(table(["Player", "Manager", "Line", "FPts"], rows, left_cols=(0, 1, 2)))
         if fa.get("night_multi"):
             body.append(note("Left out: " + name_list(
-                f"{e(r['name'].split(',')[0])} ({r['gp']} games)" for r in fa["night_multi"])
+                f"{e(r['name'].split(',')[0])} ({r['gp']} games)" if r["gp"] > 1
+                else f"{e(r['name'].split(',')[0])} (an earlier game)" for r in fa["night_multi"])
                 + ". ESPN's season totals had not yet counted an earlier game at the day before, "
-                  "so the change covers more than one game and cannot be split."))
+                  "so the change does not show this night's game alone."))
         if fa["week_top"]:
             body.append(h3("Best ballot players, last 7 days"))
             rows = [[f"<b>{e(r['name'].split(',')[0])}</b> <span style=\"color:{DIM}\">{e(r['team'])}</span>",
