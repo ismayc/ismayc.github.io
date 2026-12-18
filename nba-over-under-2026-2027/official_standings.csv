@@ -1,14 +1,14 @@
 seed,team_name,conference,wins,losses,source
 1,Boston Celtics,East,19,8,nba.com
-2,Philadelphia 76ers,East,18,9,nba.com
+2,Philadelphia 76ers,East,19,9,nba.com
 3,Miami Heat,East,17,9,nba.com
-4,Atlanta Hawks,East,15,10,nba.com
+4,Atlanta Hawks,East,16,10,nba.com
 5,Detroit Pistons,East,15,11,nba.com
 6,New York Knicks,East,15,12,nba.com
 7,Orlando Magic,East,13,12,nba.com
 8,Chicago Bulls,East,11,15,nba.com
-9,Indiana Pacers,East,11,15,nba.com
-10,Cleveland Cavaliers,East,11,16,nba.com
+9,Cleveland Cavaliers,East,11,16,nba.com
+10,Indiana Pacers,East,11,16,nba.com
 11,Toronto Raptors,East,10,16,nba.com
 12,Brooklyn Nets,East,9,17,nba.com
 13,Washington Wizards,East,9,18,nba.com
@@ -19,9 +19,9 @@ seed,team_name,conference,wins,losses,source
 3,Houston Rockets,West,20,7,nba.com
 4,Minnesota Timberwolves,West,20,8,nba.com
 5,Memphis Grizzlies,West,19,9,nba.com
-6,Dallas Mavericks,West,15,10,nba.com
-7,Denver Nuggets,West,14,10,nba.com
-8,Portland Trail Blazers,West,15,11,nba.com
+6,Portland Trail Blazers,West,16,11,nba.com
+7,Dallas Mavericks,West,15,11,nba.com
+8,Denver Nuggets,West,14,11,nba.com
 9,Oklahoma City Thunder,West,14,12,nba.com
 10,Golden State Warriors,West,14,12,nba.com
 11,Phoenix Suns,West,12,14,nba.com
