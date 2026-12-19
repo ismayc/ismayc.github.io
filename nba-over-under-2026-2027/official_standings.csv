@@ -1,31 +1,31 @@
 seed,team_name,conference,wins,losses,source
-1,Boston Celtics,East,19,8,nba.com
+1,Boston Celtics,East,20,8,nba.com
 2,Philadelphia 76ers,East,19,9,nba.com
-3,Miami Heat,East,17,9,nba.com
+3,Miami Heat,East,18,9,nba.com
 4,Atlanta Hawks,East,16,10,nba.com
-5,Detroit Pistons,East,15,11,nba.com
-6,New York Knicks,East,15,12,nba.com
-7,Orlando Magic,East,13,12,nba.com
-8,Chicago Bulls,East,11,15,nba.com
-9,Cleveland Cavaliers,East,11,16,nba.com
+5,Detroit Pistons,East,16,11,nba.com
+6,Orlando Magic,East,14,12,nba.com
+7,New York Knicks,East,15,13,nba.com
+8,Chicago Bulls,East,12,15,nba.com
+9,Toronto Raptors,East,11,16,nba.com
 10,Indiana Pacers,East,11,16,nba.com
-11,Toronto Raptors,East,10,16,nba.com
-12,Brooklyn Nets,East,9,17,nba.com
-13,Washington Wizards,East,9,18,nba.com
-14,Charlotte Hornets,East,8,17,nba.com
-15,Milwaukee Bucks,East,5,23,nba.com
-1,San Antonio Spurs,West,23,5,nba.com
-2,Los Angeles Lakers,West,20,6,nba.com
-3,Houston Rockets,West,20,7,nba.com
-4,Minnesota Timberwolves,West,20,8,nba.com
-5,Memphis Grizzlies,West,19,9,nba.com
+11,Cleveland Cavaliers,East,11,17,nba.com
+12,Washington Wizards,East,10,18,nba.com
+13,Charlotte Hornets,East,9,17,nba.com
+14,Brooklyn Nets,East,9,18,nba.com
+15,Milwaukee Bucks,East,5,24,nba.com
+1,San Antonio Spurs,West,23,6,nba.com
+2,Los Angeles Lakers,West,21,6,nba.com
+3,Houston Rockets,West,21,7,nba.com
+4,Minnesota Timberwolves,West,20,9,nba.com
+5,Memphis Grizzlies,West,19,10,nba.com
 6,Portland Trail Blazers,West,16,11,nba.com
 7,Dallas Mavericks,West,15,11,nba.com
 8,Denver Nuggets,West,14,11,nba.com
-9,Oklahoma City Thunder,West,14,12,nba.com
-10,Golden State Warriors,West,14,12,nba.com
-11,Phoenix Suns,West,12,14,nba.com
-12,New Orleans Pelicans,West,8,20,nba.com
-13,Utah Jazz,West,7,21,nba.com
-14,Los Angeles Clippers,West,5,20,nba.com
-15,Sacramento Kings,West,3,22,nba.com
+9,Oklahoma City Thunder,West,14,13,nba.com
+10,Golden State Warriors,West,14,13,nba.com
+11,Phoenix Suns,West,13,14,nba.com
+12,New Orleans Pelicans,West,8,21,nba.com
+13,Utah Jazz,West,7,22,nba.com
+14,Los Angeles Clippers,West,5,21,nba.com
+15,Sacramento Kings,West,4,22,nba.com
