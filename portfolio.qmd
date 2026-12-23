@@ -43,6 +43,15 @@ format:
 </div>
 
 <div class="book-card">
+  ![](images/critical-thinking-python-cover.webp){.book-cover fig-alt="Critical Thinking with Data Book Cover" width=600 height=906 loading="lazy"}
+  <div class="book-text">
+  **Critical Thinking with Data: Statistical Reasoning in Python**
+
+  My book on statistical reasoning in Python with polars, Plotly, plotnine, and statsmodels. It names four ways to think about a result (statistical, computational, systems, and critical thinking) and centers on the failures that raise no error. The cover maps which of the four each chapter puts in front, on a football pitch for the international football data the book uses. Forthcoming from Chapman & Hall/CRC in 2027.
+  </div>
+</div>
+
+<div class="book-card">
   <a href="https://rbasics.netlify.app" target="_blank">
     ![Getting Used to R Book Cover](images/rbasics-ai-cover.webp){.book-cover width=600 height=900 loading="lazy"}
   </a>
