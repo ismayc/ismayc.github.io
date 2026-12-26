@@ -145,6 +145,40 @@ def latest_on_or_before(dates, target):
     return max(c) if c else None
 
 
+NEAR_CLINCH = 3   # list open teams this many games or fewer from settling
+
+
+def near_clinch(teams, d, lines, within=None):
+    """Open teams that can settle OVER or UNDER within `within` more games.
+
+    "Wins To Go Over Vegas" is the wins still needed to clinch OVER.
+    "Losses To Go Under Vegas" is the losses a team can still take and keep
+    its OVER alive (ouanalytics add_outcome_columns: UNDER is set once it
+    goes below 0), so UNDER needs that many plus one more losses."""
+    within = NEAR_CLINCH if within is None else within
+    out = []
+    for team, by in teams.items():
+        t = by.get(d)
+        if not t or t["determined"] != "not yet":
+            continue
+        w, l = t["wins_to_over"], t["losses_to_under"]
+        need_over = int(w) if w is not None and w > 0 else None
+        need_under = int(l) + 1 if l is not None and l >= 0 else None
+        if need_over is not None and need_over > within:
+            need_over = None
+        if need_under is not None and need_under > within:
+            need_under = None
+        if need_over is None and need_under is None:
+            continue
+        picks = t["entries"]
+        out.append({"team": team, "record": t["record"], "line": lines.get(team),
+                    "wins": need_over, "losses": need_under,
+                    "over": sorted(p for p, (pick, _) in picks.items() if pick == "OVER"),
+                    "under": sorted(p for p, (pick, _) in picks.items() if pick == "UNDER")})
+    out.sort(key=lambda x: (min(v for v in (x["wins"], x["losses"]) if v is not None), x["team"]))
+    return out
+
+
 def over_under(ou_dir, chance_csv, box_csv, day):
     """Everything the email says about the pool, for games through `day`."""
     out_dir = os.path.join(ou_dir, "outputs")
@@ -208,6 +242,7 @@ def over_under(ou_dir, chance_csv, box_csv, day):
         t["line_pct"] = num(r["Vegas Win Projection %"])
         t["determined"] = r["Outcome Determined"]
         t["wins_to_over"] = num(r["Wins To Go Over Vegas"])
+        t["losses_to_under"] = num(r["Losses To Go Under Vegas"])
         t["entries"][r["Player"]] = (r["Over/Under Pick"], num(r["Current Projected Points"]) or 0)
 
     lines = {r["team"]: num(r["win_projection"]) for r in read_csv(os.path.join(ou_dir, "inputs", "projections.csv"))}
@@ -236,6 +271,8 @@ def over_under(ou_dir, chance_csv, box_csv, day):
         for team, by in teams.items():
             if d1 in by and d0 in by and by[d1]["determined"] != "not yet" and by[d0]["determined"] == "not yet":
                 clinched.append({"team": team, "outcome": by[d1]["determined"]})
+
+    near = near_clinch(teams, d1, lines)
 
     # Team games from the box scores (two rows a game)
     box = read_csv(box_csv)
@@ -289,7 +326,7 @@ def over_under(ou_dir, chance_csv, box_csv, day):
         "day": iso(d1) if d1 else None, "prev": iso(d0) if d0 else None,
         "week": iso(dw) if dw else None, "chance_day": iso(cd1) if cd1 else None,
         "entries": entries, "flips_day": flips(d0, d1), "flips_week": flips(dw, d1),
-        "clinched": clinched, "last_night": last_night,
+        "clinched": clinched, "near_clinch": near, "last_night": last_night,
         "week_from": iso(week_lo), "week_teams": week_teams,
     }
 
@@ -520,6 +557,16 @@ def ou_word(s):
     return f'<span style="color:{OVER_COL if s == "OVER" else UNDER_COL};font-weight:700">{s}</span>'
 
 
+def near_needs(x, sep=", "):
+    """'OVER in 2 more wins, UNDER in 3 more losses' for one near_clinch row."""
+    bits = []
+    if x["wins"] is not None:
+        bits.append(f"{ou_word('OVER')} in {x['wins']} more win{'s' if x['wins'] != 1 else ''}")
+    if x["losses"] is not None:
+        bits.append(f"{ou_word('UNDER')} in {x['losses']} more loss{'es' if x['losses'] != 1 else ''}")
+    return sep.join(bits)
+
+
 def name_list(xs):
     xs = list(xs)
     if len(xs) <= 1:
@@ -567,6 +614,10 @@ def render(day, ou, fa):
         if nf:
             heads.append(f"{nf} team{'s' if nf != 1 else ''} flipped over/under status on {short_day(day)}: "
                          + name_list(f"{e(f['team'])} to {ou_word(f['to'])}" for f in ou["flips_day"]) + ".")
+        nc = ou.get("near_clinch") or []
+        if nc:
+            heads.append(f"{len(nc)} team{'s are' if len(nc) != 1 else ' is'} {NEAR_CLINCH} games or fewer "
+                         f"from clinching: " + name_list(f"{e(x['team'])} ({near_needs(x)})" for x in nc) + ".")
     if fa:
         t = fa["table"][0]
         heads.append(f"Fantasy draft: <b>{e(t['manager'])}</b> has the strongest roster ({t['strength']:.0f}).")
@@ -627,6 +678,16 @@ def render(day, ou, fa):
         if ou["clinched"]:
             body.append(h3("Clinched"))
             body.append(para("; ".join(f"{e(c['team'])} clinched {ou_word(c['outcome'])}" for c in ou["clinched"]) + "."))
+        if ou.get("near_clinch"):
+            body.append(h3(f"Close to clinching ({NEAR_CLINCH} games or fewer)"))
+            dash = f'<span style="color:{DIM}">none</span>'
+            rows = [[f"<b>{e(x['team'])}</b><br><span style=\"color:{DIM};font-size:12px\">{e(x['record'])}, line {x['line']:g}</span>",
+                     near_needs(x, "<br>"),
+                     e(", ".join(x["over"])) or dash, e(", ".join(x["under"])) or dash]
+                    for x in ou["near_clinch"]]
+            body.append(table(["Team", "To clinch", "Picked OVER", "Picked UNDER"], rows, left_cols=(0, 1, 2, 3)))
+            body.append(note("To clinch: the wins that settle OVER or the losses that settle UNDER, whatever the "
+                             "team's other results. A team close to both shows both."))
         parts.append(section(f'<a href="{OU_URL}" style="color:{HEAD}">Over/under pool</a>', "".join(body),
                              f"Through the games of {D}"))
 
