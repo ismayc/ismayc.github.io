@@ -1,31 +1,31 @@
 seed,team_name,conference,wins,losses,source
-1,Boston Celtics,East,22,8,nba.com
-2,Miami Heat,East,20,10,nba.com
-3,Philadelphia 76ers,East,19,11,nba.com
-4,Atlanta Hawks,East,18,11,nba.com
-5,Detroit Pistons,East,17,13,nba.com
-6,Orlando Magic,East,15,14,nba.com
-7,New York Knicks,East,15,15,nba.com
-8,Cleveland Cavaliers,East,14,17,nba.com
-9,Chicago Bulls,East,13,17,nba.com
-10,Indiana Pacers,East,13,17,nba.com
-11,Toronto Raptors,East,12,18,nba.com
-12,Charlotte Hornets,East,11,18,nba.com
-13,Brooklyn Nets,East,11,19,nba.com
-14,Washington Wizards,East,11,20,nba.com
-15,Milwaukee Bucks,East,5,27,nba.com
-1,San Antonio Spurs,West,26,6,nba.com
-2,Los Angeles Lakers,West,23,7,nba.com
-3,Houston Rockets,West,22,8,nba.com
-4,Minnesota Timberwolves,West,21,10,nba.com
-5,Memphis Grizzlies,West,21,11,nba.com
-6,Dallas Mavericks,West,18,11,nba.com
-7,Denver Nuggets,West,16,12,nba.com
-8,Portland Trail Blazers,West,17,13,nba.com
-9,Oklahoma City Thunder,West,16,14,nba.com
-10,Golden State Warriors,West,15,15,nba.com
-11,Phoenix Suns,West,15,15,nba.com
-12,Utah Jazz,West,8,23,nba.com
-13,New Orleans Pelicans,West,8,24,nba.com
-14,Los Angeles Clippers,West,6,23,nba.com
-15,Sacramento Kings,West,4,25,nba.com
+1,Boston Celtics,East,23,8,espn_api
+2,Philadelphia 76ers,East,20,11,espn_api
+3,Miami Heat,East,20,11,espn_api
+4,Atlanta Hawks,East,18,11,espn_api
+5,Detroit Pistons,East,17,13,espn_api
+6,Orlando Magic,East,15,14,espn_api
+7,New York Knicks,East,15,16,espn_api
+8,Cleveland Cavaliers,East,14,17,espn_api
+9,Chicago Bulls,East,13,17,espn_api
+10,Indiana Pacers,East,13,17,espn_api
+11,Toronto Raptors,East,12,18,espn_api
+12,Charlotte Hornets,East,11,18,espn_api
+13,Brooklyn Nets,East,11,19,espn_api
+14,Washington Wizards,East,11,20,espn_api
+15,Milwaukee Bucks,East,5,27,espn_api
+1,San Antonio Spurs,West,27,6,espn_api
+2,Los Angeles Lakers,West,23,8,espn_api
+3,Houston Rockets,West,22,8,espn_api
+4,Minnesota Timberwolves,West,21,10,espn_api
+5,Memphis Grizzlies,West,21,11,espn_api
+6,Dallas Mavericks,West,18,11,espn_api
+7,Denver Nuggets,West,16,12,espn_api
+8,Portland Trail Blazers,West,17,13,espn_api
+9,Oklahoma City Thunder,West,16,14,espn_api
+10,Golden State Warriors,West,15,15,espn_api
+11,Phoenix Suns,West,15,15,espn_api
+12,Utah Jazz,West,8,23,espn_api
+13,New Orleans Pelicans,West,8,24,espn_api
+14,Los Angeles Clippers,West,6,23,espn_api
+15,Sacramento Kings,West,4,25,espn_api
