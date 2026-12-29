@@ -33,6 +33,42 @@ def normalize_abbrev(abbr):
     """Normalize an ESPN abbreviation to the standard one."""
     return ESPN_ABBREV_MAP.get(abbr, abbr)
 
+def split_unfinished(df):
+    """Split game rows into finished ones (WL is W or L) and the rest.
+
+    stats.nba.com can list a game that is not final with a blank WL. On
+    December 29, 2026 at 02:00 the mini got MIN @ DEN from December 28 at 168
+    of 240 minutes; both teams' records became NA-NA and the rooting guide
+    stopped. A row without a result must never reach current_year.csv.
+    """
+    done = df['WL'].isin(['W', 'L'])
+    return df[done], df[~done]
+
+def top_up_unfinished(df, unfinished, fetch=None):
+    """Add ESPN's final rows for the games nba.com still lists as unfinished.
+
+    Only the rows for those team-dates come from ESPN; every other row stays
+    from nba.com. A game ESPN does not have as final yet is left out, and the
+    next run picks it up.
+    """
+    if len(unfinished) == 0:
+        return df
+    if fetch is None:
+        fetch = try_espn_api
+    start = pd.to_datetime(unfinished['GAME_DATE']).min().to_pydatetime()
+    espn = fetch(start_date=start)
+    keys = set(zip(unfinished['GAME_DATE'].astype(str).str[:10],
+                   unfinished['TEAM_ABBREVIATION']))
+    if espn is None or len(espn) == 0:
+        print(f"  ESPN gave no rows: {len(keys)} unfinished team-games left out")
+        return df
+    espn, _ = split_unfinished(espn)
+    wanted = [(str(d)[:10], t) in keys
+              for d, t in zip(espn['GAME_DATE'], espn['TEAM_ABBREVIATION'])]
+    finals = espn[wanted]
+    print(f"  Took {len(finals)} of {len(keys)} unfinished team-games from ESPN")
+    return pd.concat([df, finals], ignore_index=True)
+
 def get_last_game_date():
     """Get the most recent game date from existing CSV."""
     if os.path.exists(CSV_PATH):
@@ -470,6 +506,10 @@ def format_df(df):
     df = df[[c for c in EXPECTED_COLS if c in df.columns]]
     # Remove non-NBA rows (All-Star teams, preseason international teams, etc.)
     df = df[df['TEAM_ABBREVIATION'].isin(NBA_TEAM_ABBREVS)]
+    # Keep only games with a result, whatever the source
+    df, unfinished = split_unfinished(df)
+    if len(unfinished) > 0:
+        print(f"  Dropped {len(unfinished)} rows with no W/L result")
     # Final dedup: a team plays at most one game per day.
     # Different sources (NBA API vs ESPN) use different GAME_IDs and
     # ESPN reports dates in UTC (can be +1 day vs Eastern).
@@ -496,7 +536,18 @@ def main():
     
     # Try NBA API first (fastest if it works)
     df = try_nba_api()
-    
+
+    # nba.com can list a game that is not final (blank WL): take its final
+    # from ESPN instead
+    if df is not None:
+        df, unfinished = split_unfinished(df)
+        if len(unfinished) > 0:
+            print(f"  nba.com lists {len(unfinished)} team-games with no result:")
+            for _, r in unfinished.iterrows():
+                print(f"    {r['GAME_DATE']} {r['MATCHUP']} MIN={r['MIN']} PTS={r['PTS']}")
+            print()
+            df = top_up_unfinished(df, unfinished)
+
     # Try ESPN if NBA API failed
     if df is None:
         print()
