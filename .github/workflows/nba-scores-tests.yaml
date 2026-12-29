@@ -10,13 +10,11 @@ on:
     paths:
       - 'nba-over-under-2026-2027/02b-get_game_scores.py'
       - 'nba-over-under-2026-2027/tests/**'
-      - 'nba-over-under-2026-2027/requirements.txt'
       - '.github/workflows/nba-scores-tests.yaml'
   pull_request:
     paths:
       - 'nba-over-under-2026-2027/02b-get_game_scores.py'
       - 'nba-over-under-2026-2027/tests/**'
-      - 'nba-over-under-2026-2027/requirements.txt'
       - '.github/workflows/nba-scores-tests.yaml'
   workflow_dispatch:
 
@@ -37,7 +35,9 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.13'
+      # requirements.txt is gitignored (.gitignore line 28), so pin here the
+      # packages 02b imports, at the versions in the local requirements.txt.
       - name: Install the pinned packages
-        run: pip install -r requirements.txt beautifulsoup4==4.15.0
+        run: pip install pandas==2.3.3 requests==2.32.5 beautifulsoup4==4.15.0
       - name: Run the tests
         run: python -m unittest discover -s tests -v
