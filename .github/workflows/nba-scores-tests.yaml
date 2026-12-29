@@ -1,0 +1,43 @@
+# Offline tests for the game-score fetcher (02b-get_game_scores.py): a game
+# with no W/L result never reaches current_year.csv. Added after the mini build
+# of December 29, 2026 failed on an unfinished MIN @ DEN row from nba.com.
+# Separate from build-nba-webpage so a test failure does not hold back the page.
+name: nba-scores-tests
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'nba-over-under-2026-2027/02b-get_game_scores.py'
+      - 'nba-over-under-2026-2027/tests/**'
+      - 'nba-over-under-2026-2027/requirements.txt'
+      - '.github/workflows/nba-scores-tests.yaml'
+  pull_request:
+    paths:
+      - 'nba-over-under-2026-2027/02b-get_game_scores.py'
+      - 'nba-over-under-2026-2027/tests/**'
+      - 'nba-over-under-2026-2027/requirements.txt'
+      - '.github/workflows/nba-scores-tests.yaml'
+  workflow_dispatch:
+
+# The workflow token can only read the repo unless a job asks for more.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: nba-over-under-2026-2027
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: nba-over-under-2026-2027
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install the pinned packages
+        run: pip install -r requirements.txt beautifulsoup4==4.15.0
+      - name: Run the tests
+        run: python -m unittest discover -s tests -v
