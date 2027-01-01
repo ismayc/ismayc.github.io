@@ -155,6 +155,7 @@ Many of these live in the [ModernDive organization on GitHub](https://moderndive
 - [**fivethirtyeight**](https://fivethirtyeight-r.netlify.app){target="_blank"} — access to FiveThirtyEight datasets ([CRAN](https://cran.r-project.org/package=fivethirtyeight){target="_blank"} · [GitHub](https://github.com/rudeboybert/fivethirtyeight){target="_blank"})
 - [**thesisdown**](https://github.com/ismayc/thesisdown){target="_blank"} — thesis templates in R Markdown ([GitHub](https://github.com/ismayc/thesisdown){target="_blank"})
 - [**simstreams**](https://chesterismay.com/simstreams/){target="_blank"} — parallel simulation experiments on a multicore personal computer, the R package behind *Parallel Simulation Experiments on a Personal Computer* ([GitHub](https://github.com/ismayc/simstreams){target="_blank"})
+- [**ouanalytics**](https://chesterismay.com/ouanalytics/){target="_blank"} — NBA over/under pool scoring and NBA tie-break playoff seeding, tested at 100% line coverage and checked against an independent Python implementation ([GitHub](https://github.com/ismayc/ouanalytics){target="_blank"})
 
 ### R Data Packages
 
@@ -167,12 +168,15 @@ Tidy, documented datasets ready for teaching, in the spirit of `nycflights13`:
 - [**olympicAthletes**](https://moderndive.github.io/olympicAthletes/){target="_blank"} — every athlete-event participation in the modern Olympics, Athens 1896 through Milano-Cortina 2026 (~315,000 rows) ([GitHub](https://github.com/moderndive/olympicAthletes){target="_blank"})
 - [**exoplanetdata**](https://moderndive.github.io/exoplanetdata/){target="_blank"} — tidy data on confirmed exoplanets and their host stars from NASA's Exoplanet Archive ([CRAN](https://cran.r-project.org/package=exoplanetdata){target="_blank"} · [GitHub](https://github.com/moderndive/exoplanetdata){target="_blank"})
 - [**steves**](https://moderndive.github.io/steves/){target="_blank"} — every episode of *Rick Steves' Europe* (2000–2025), with ratings, geography, air dates, and summaries ([CRAN](https://cran.r-project.org/package=steves){target="_blank"} · [GitHub](https://github.com/moderndive/steves){target="_blank"})
+- [**usbabynames**](https://github.com/ismayc/usbabynames){target="_blank"} — US Social Security Administration baby-name counts, applicant totals, and cohort life tables, 1880–2025: an updated `babynames`, for R and Python ([GitHub](https://github.com/ismayc/usbabynames){target="_blank"})
 - [**izzyuntappd**](https://github.com/ismayc/izzyuntappd){target="_blank"} — my Untappd beer check-ins (Feb 2015–June 2016), plus an R Markdown template for analyzing them ([GitHub](https://github.com/ismayc/izzyuntappd){target="_blank"})
 
 ### Python Packages
 
 - [**moderndive**](https://moderndive.readthedocs.io){target="_blank"} — Python companion to the ModernDive book: a tidy simulation-inference grammar, regression helpers, datasets, and dual-engine plotly/plotnine plots ([PyPI](https://pypi.org/project/moderndive/){target="_blank"} · [GitHub](https://github.com/moderndive/moderndive-python){target="_blank"})
 - [**simstreams**](https://chesterismay.com/simstreams-python/){target="_blank"} — Python companion to the `simstreams` R package: parallel simulation experiments on a multicore personal computer, including the Chapter 6 SIRD epidemic case study ([GitHub](https://github.com/ismayc/simstreams-python){target="_blank"})
+- [**ouanalytics**](https://github.com/ismayc/ouanalytics/tree/main/python){target="_blank"} — Python (polars) companion to the `ouanalytics` R package: an independent re-implementation of the NBA over/under pool calculations, checked against it ([GitHub](https://github.com/ismayc/ouanalytics){target="_blank"})
+- [**usbabynames**](https://github.com/ismayc/usbabynames){target="_blank"} — Python companion to the `usbabynames` R package: the same SSA tables as polars DataFrames ([GitHub](https://github.com/ismayc/usbabynames){target="_blank"})
 
 ---
 
