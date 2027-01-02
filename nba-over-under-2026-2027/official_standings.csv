@@ -1,23 +1,23 @@
 seed,team_name,conference,wins,losses,source
-1,Boston Celtics,East,25,8,nba.com
-2,Philadelphia 76ers,East,22,12,nba.com
-3,Atlanta Hawks,East,20,13,nba.com
-4,Detroit Pistons,East,20,13,nba.com
+1,Boston Celtics,East,26,8,nba.com
+2,Philadelphia 76ers,East,23,12,nba.com
+3,Detroit Pistons,East,21,13,nba.com
+4,Atlanta Hawks,East,20,13,nba.com
 5,Miami Heat,East,20,14,nba.com
-6,Orlando Magic,East,18,15,nba.com
+6,Orlando Magic,East,18,16,nba.com
 7,New York Knicks,East,17,17,nba.com
 8,Cleveland Cavaliers,East,16,18,nba.com
-9,Indiana Pacers,East,15,19,nba.com
-10,Charlotte Hornets,East,14,19,nba.com
-11,Toronto Raptors,East,14,19,nba.com
+9,Toronto Raptors,East,15,19,nba.com
+10,Indiana Pacers,East,15,19,nba.com
+11,Charlotte Hornets,East,14,19,nba.com
 12,Chicago Bulls,East,13,20,nba.com
 13,Brooklyn Nets,East,13,21,nba.com
-14,Washington Wizards,East,12,22,nba.com
-15,Milwaukee Bucks,East,5,30,nba.com
-1,San Antonio Spurs,West,30,6,nba.com
+14,Washington Wizards,East,12,23,nba.com
+15,Milwaukee Bucks,East,5,31,nba.com
+1,San Antonio Spurs,West,31,6,nba.com
 2,Los Angeles Lakers,West,26,8,nba.com
-3,Houston Rockets,West,22,11,nba.com
-4,Dallas Mavericks,West,20,11,nba.com
+3,Dallas Mavericks,West,21,11,nba.com
+4,Houston Rockets,West,22,12,nba.com
 5,Minnesota Timberwolves,West,22,13,nba.com
 6,Memphis Grizzlies,West,22,13,nba.com
 7,Denver Nuggets,West,19,13,nba.com
@@ -25,7 +25,7 @@ seed,team_name,conference,wins,losses,source
 9,Portland Trail Blazers,West,18,15,nba.com
 10,Phoenix Suns,West,18,16,nba.com
 11,Golden State Warriors,West,17,17,nba.com
-12,Utah Jazz,West,9,25,nba.com
+12,Utah Jazz,West,9,26,nba.com
 13,New Orleans Pelicans,West,8,28,nba.com
-14,Los Angeles Clippers,West,6,27,nba.com
+14,Los Angeles Clippers,West,6,28,nba.com
 15,Sacramento Kings,West,4,28,nba.com
